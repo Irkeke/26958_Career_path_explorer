@@ -10,9 +10,11 @@ import {
   initializeTestEnvironment,
 } from '@firebase/rules-unit-testing';
 import {
+  collection,
   deleteDoc,
   doc,
   getDoc,
+  getDocs,
   serverTimestamp,
   setDoc,
   updateDoc,
@@ -172,6 +174,12 @@ describe('shared career data', () => {
 
   test('unknown collections are denied', async () => {
     await assertFails(setDoc(doc(alice(), 'admin/settings'), { open: true }));
-    await assertFails(getDoc(doc(guest(), 'users')));
+    await assertFails(getDoc(doc(alice(), 'admin/settings')));
+  });
+
+  test('nobody can list all users, signed in or not', async () => {
+    await seed('users/alice', { userId: 'alice', fullName: 'A', email: 'a@x.com', createdAt: new Date() });
+    await assertFails(getDocs(collection(guest(), 'users')));
+    await assertFails(getDocs(collection(bob(), 'users')));
   });
 });
