@@ -1,0 +1,819 @@
+{
+  "version": 1,
+  "careers": [
+    {
+      "id": "software-developer",
+      "title": "Software Developer",
+      "category": "Technology",
+      "overview": "Designs, builds and maintains the software behind apps, websites and systems.",
+      "description": "Software developers turn ideas and requirements into working programs. They write code, test it, fix problems and improve it over time, usually as part of a team with designers, testers and product managers.",
+      "responsibilities": [
+        "Write clean, tested code for new features",
+        "Find and fix bugs reported by users or testers",
+        "Review teammates' code and share feedback",
+        "Work with designers and product owners to plan features",
+        "Keep systems secure, fast and up to date"
+      ],
+      "dayInLife": "The day often starts with a short team stand-up to share progress. Most of the morning goes into writing code for a feature, then running tests. After lunch there may be a code review, a meeting with a designer about a new screen, and time spent tracking down a bug a user reported.",
+      "skills": [
+        "Programming (for example Java, Kotlin, Python or JavaScript)",
+        "Logical problem solving",
+        "Attention to detail",
+        "Teamwork and communication",
+        "Continuous self-learning"
+      ],
+      "subjects": [
+        "Mathematics",
+        "Computer Science / ICT",
+        "Physics",
+        "English"
+      ],
+      "educationRoutes": [
+        {
+          "country": "RW",
+          "type": "UNIVERSITY",
+          "institution": "University of Rwanda, College of Science and Technology",
+          "programme": "Degree programmes in Computer Science, Software Engineering or Information Technology",
+          "notes": "Not yet verified. Confirm the current programme name, entry requirements and intake with the institution and with the Higher Education Council (HEC) before applying.",
+          "verified": false,
+          "sourceUrl": null
+        },
+        {
+          "country": "RW",
+          "type": "UNIVERSITY",
+          "institution": "Adventist University of Central Africa (AUCA)",
+          "programme": "Degree programmes in Software Engineering or Information Technology",
+          "notes": "Not yet verified. Confirm the current programme name, entry requirements and intake with the institution and with the Higher Education Council (HEC) before applying.",
+          "verified": false,
+          "sourceUrl": null
+        },
+        {
+          "country": "RW",
+          "type": "TVET",
+          "institution": "Rwanda Polytechnic",
+          "programme": "Diploma programmes in Information Technology",
+          "notes": "Not yet verified. Confirm the current programme, campus and entry requirements with Rwanda Polytechnic or the Rwanda TVET Board before applying.",
+          "verified": false,
+          "sourceUrl": null
+        }
+      ],
+      "qualifications": [
+        "Bachelor's degree in Software Engineering, Computer Science or IT",
+        "Advanced Diploma in IT (TVET route)",
+        "Industry certificates, for example cloud or mobile development",
+        "A portfolio of projects on GitHub"
+      ],
+      "opportunities": [
+        "Mobile app developer",
+        "Web developer",
+        "Backend engineer",
+        "Fintech and telecom companies",
+        "Freelancing and start-ups"
+      ],
+      "progression": [
+        "Junior developer",
+        "Software developer",
+        "Senior developer",
+        "Tech lead or software architect",
+        "Engineering manager or CTO"
+      ],
+      "profile": {
+        "ANALYTICAL": 0.8,
+        "TECHNICAL": 1.0,
+        "CREATIVE": 0.5,
+        "SOCIAL": 0.2,
+        "COMMUNICATION": 0.4,
+        "LEADERSHIP": 0.3,
+        "PRACTICAL": 0.3,
+        "NATURE": 0.0,
+        "ORGANISATION": 0.6,
+        "CARING": 0.1
+      }
+    },
+    {
+      "id": "data-analyst",
+      "title": "Data Analyst",
+      "category": "Technology",
+      "overview": "Turns raw data into clear answers that help organisations make decisions.",
+      "description": "Data analysts collect, clean and study data to find patterns and trends. They build charts, dashboards and reports that explain what the numbers mean for a business, a hospital, a government office or a research project.",
+      "responsibilities": [
+        "Collect and clean data from different sources",
+        "Analyse data with spreadsheets, SQL or Python",
+        "Build dashboards and visual reports",
+        "Explain findings to non-technical colleagues",
+        "Check data quality and accuracy"
+      ],
+      "dayInLife": "A typical day starts by checking that overnight data loads ran correctly. The analyst then answers a question from a manager, for example which region's sales dropped and why, by querying the data and building a chart. The afternoon may be spent updating a dashboard and presenting results in a short meeting.",
+      "skills": [
+        "Statistics and mathematics",
+        "Spreadsheets and SQL",
+        "Data visualisation",
+        "Critical thinking",
+        "Clear communication of findings"
+      ],
+      "subjects": [
+        "Mathematics",
+        "Computer Science / ICT",
+        "Economics",
+        "English"
+      ],
+      "educationRoutes": [
+        {
+          "country": "RW",
+          "type": "UNIVERSITY",
+          "institution": "University of Rwanda, College of Science and Technology",
+          "programme": "Degree programmes in Computer Science, Statistics or Information Systems",
+          "notes": "Not yet verified. Confirm the current programme name, entry requirements and intake with the institution and with the Higher Education Council (HEC) before applying.",
+          "verified": false,
+          "sourceUrl": null
+        },
+        {
+          "country": "RW",
+          "type": "UNIVERSITY",
+          "institution": "University of Rwanda, College of Business and Economics",
+          "programme": "Degree programmes in Applied Statistics or Economics",
+          "notes": "Not yet verified. Confirm the current programme name, entry requirements and intake with the institution and with the Higher Education Council (HEC) before applying.",
+          "verified": false,
+          "sourceUrl": null
+        }
+      ],
+      "qualifications": [
+        "Bachelor's degree in Statistics, Computer Science, Economics or Mathematics",
+        "Data analytics certificates",
+        "A portfolio of analysis projects"
+      ],
+      "opportunities": [
+        "Banks and insurance companies",
+        "Telecom companies",
+        "Government and statistics offices",
+        "NGOs and research organisations",
+        "Health data programmes"
+      ],
+      "progression": [
+        "Junior data analyst",
+        "Data analyst",
+        "Senior analyst",
+        "Data scientist or analytics lead",
+        "Head of data"
+      ],
+      "profile": {
+        "ANALYTICAL": 1.0,
+        "TECHNICAL": 0.8,
+        "CREATIVE": 0.3,
+        "SOCIAL": 0.2,
+        "COMMUNICATION": 0.5,
+        "LEADERSHIP": 0.3,
+        "PRACTICAL": 0.1,
+        "NATURE": 0.1,
+        "ORGANISATION": 0.9,
+        "CARING": 0.1
+      }
+    },
+    {
+      "id": "ui-ux-designer",
+      "title": "UI/UX Designer",
+      "category": "Technology and Design",
+      "overview": "Designs how apps and websites look, feel and work for the people using them.",
+      "description": "UI/UX designers research what users need, sketch ideas, build prototypes in tools like Figma and test them with real people. UX focuses on how easy and useful a product is; UI focuses on its visual design.",
+      "responsibilities": [
+        "Interview and observe users to understand their needs",
+        "Create wireframes and interactive prototypes",
+        "Design screens, icons and visual styles",
+        "Test designs with users and improve them",
+        "Work closely with developers during building"
+      ],
+      "dayInLife": "The morning might be a user interview, followed by sketching a new sign-up flow. After lunch the designer turns the sketch into a prototype in Figma, then reviews it with a developer to check what is possible to build.",
+      "skills": [
+        "Visual design and layout",
+        "User research and empathy",
+        "Prototyping tools such as Figma",
+        "Communication and presentation",
+        "Basic understanding of how apps are built"
+      ],
+      "subjects": [
+        "Art and Design",
+        "Computer Science / ICT",
+        "English",
+        "Mathematics"
+      ],
+      "educationRoutes": [
+        {
+          "country": "RW",
+          "type": "UNIVERSITY",
+          "institution": "University of Rwanda, College of Science and Technology",
+          "programme": "Degree programmes in Computer Science or Information Technology, combined with design training",
+          "notes": "Not yet verified. Confirm the current programme name, entry requirements and intake with the institution and with the Higher Education Council (HEC) before applying.",
+          "verified": false,
+          "sourceUrl": null
+        },
+        {
+          "country": "RW",
+          "type": "UNIVERSITY",
+          "institution": "University of Rwanda, College of Arts and Social Sciences",
+          "programme": "Creative arts programmes, where offered",
+          "notes": "Not yet verified. Confirm the current programme name, entry requirements and intake with the institution and with the Higher Education Council (HEC) before applying.",
+          "verified": false,
+          "sourceUrl": null
+        }
+      ],
+      "qualifications": [
+        "Degree in IT, Computer Science or a creative field",
+        "UX design certificates or bootcamps",
+        "A strong design portfolio"
+      ],
+      "opportunities": [
+        "Product and tech companies",
+        "Digital agencies",
+        "Banks and telecoms building apps",
+        "Freelance design work"
+      ],
+      "progression": [
+        "Junior designer",
+        "UI/UX designer",
+        "Senior designer",
+        "Design lead",
+        "Head of design"
+      ],
+      "profile": {
+        "ANALYTICAL": 0.5,
+        "TECHNICAL": 0.7,
+        "CREATIVE": 1.0,
+        "SOCIAL": 0.5,
+        "COMMUNICATION": 0.7,
+        "LEADERSHIP": 0.3,
+        "PRACTICAL": 0.2,
+        "NATURE": 0.0,
+        "ORGANISATION": 0.4,
+        "CARING": 0.3
+      }
+    },
+    {
+      "id": "medical-doctor",
+      "title": "Medical Doctor",
+      "category": "Health",
+      "overview": "Diagnoses and treats illness and injury, and helps people stay healthy.",
+      "description": "Doctors examine patients, order and interpret tests, make diagnoses and decide on treatment. They work in hospitals, health centres and clinics, and many go on to specialise in areas such as paediatrics, surgery or internal medicine.",
+      "responsibilities": [
+        "Examine patients and take medical histories",
+        "Order and interpret tests",
+        "Diagnose conditions and plan treatment",
+        "Prescribe medicine and monitor progress",
+        "Explain health issues clearly to patients and families"
+      ],
+      "dayInLife": "A hospital doctor usually starts with a ward round, checking on admitted patients with nurses. Later they may see patients in an outpatient clinic, review lab results and discuss difficult cases with colleagues. Some days include night shifts or emergency calls.",
+      "skills": [
+        "Strong knowledge of biology and chemistry",
+        "Careful decision making under pressure",
+        "Empathy and communication",
+        "Attention to detail",
+        "Long-term commitment to study"
+      ],
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics or Mathematics",
+        "English"
+      ],
+      "educationRoutes": [
+        {
+          "country": "RW",
+          "type": "UNIVERSITY",
+          "institution": "University of Rwanda, College of Medicine and Health Sciences",
+          "programme": "Medicine programme (medical degree)",
+          "notes": "Not yet verified. Confirm the current programme name, entry requirements and intake with the institution and with the Higher Education Council (HEC) before applying.",
+          "verified": false,
+          "sourceUrl": null
+        }
+      ],
+      "qualifications": [
+        "Medical degree followed by internship",
+        "Registration with the national medical council",
+        "Postgraduate specialisation (optional)"
+      ],
+      "opportunities": [
+        "Public and private hospitals",
+        "Health centres",
+        "Research and public health",
+        "Specialist practice"
+      ],
+      "progression": [
+        "Medical intern",
+        "General practitioner",
+        "Resident in a specialty",
+        "Specialist or consultant",
+        "Head of department"
+      ],
+      "profile": {
+        "ANALYTICAL": 0.8,
+        "TECHNICAL": 0.4,
+        "CREATIVE": 0.2,
+        "SOCIAL": 0.7,
+        "COMMUNICATION": 0.7,
+        "LEADERSHIP": 0.5,
+        "PRACTICAL": 0.6,
+        "NATURE": 0.2,
+        "ORGANISATION": 0.6,
+        "CARING": 1.0
+      }
+    },
+    {
+      "id": "registered-nurse",
+      "title": "Registered Nurse",
+      "category": "Health",
+      "overview": "Cares for patients, gives treatment and supports them and their families.",
+      "description": "Nurses are with patients more than any other health worker. They monitor patients, give medicine, dress wounds, educate patients about their health and work closely with doctors to deliver care.",
+      "responsibilities": [
+        "Monitor patients' condition and vital signs",
+        "Give medicine and treatments safely",
+        "Keep accurate patient records",
+        "Educate patients and families",
+        "Respond quickly in emergencies"
+      ],
+      "dayInLife": "A shift begins with a handover from the previous team. The nurse then checks each patient, gives scheduled medicines, updates records and helps doctors with procedures. Much of the day is spent reassuring and teaching patients.",
+      "skills": [
+        "Compassion and patience",
+        "Practical clinical skills",
+        "Calm under pressure",
+        "Record keeping",
+        "Teamwork"
+      ],
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "English",
+        "Mathematics"
+      ],
+      "educationRoutes": [
+        {
+          "country": "RW",
+          "type": "UNIVERSITY",
+          "institution": "University of Rwanda, College of Medicine and Health Sciences",
+          "programme": "Nursing programmes",
+          "notes": "Not yet verified. Confirm the current programme name, entry requirements and intake with the institution and with the Higher Education Council (HEC) before applying.",
+          "verified": false,
+          "sourceUrl": null
+        }
+      ],
+      "qualifications": [
+        "Diploma or Bachelor's degree in Nursing",
+        "Registration with the national nursing council",
+        "Specialist training, for example midwifery or critical care"
+      ],
+      "opportunities": [
+        "Hospitals and health centres",
+        "Community health programmes",
+        "Schools and workplaces",
+        "NGOs"
+      ],
+      "progression": [
+        "Staff nurse",
+        "Senior nurse",
+        "Nurse specialist",
+        "Nurse manager",
+        "Director of nursing"
+      ],
+      "profile": {
+        "ANALYTICAL": 0.5,
+        "TECHNICAL": 0.3,
+        "CREATIVE": 0.2,
+        "SOCIAL": 0.9,
+        "COMMUNICATION": 0.7,
+        "LEADERSHIP": 0.3,
+        "PRACTICAL": 0.7,
+        "NATURE": 0.1,
+        "ORGANISATION": 0.6,
+        "CARING": 1.0
+      }
+    },
+    {
+      "id": "civil-engineer",
+      "title": "Civil Engineer",
+      "category": "Engineering",
+      "overview": "Plans, designs and supervises roads, bridges, buildings and water systems.",
+      "description": "Civil engineers make sure infrastructure is safe, strong and built on time and on budget. They split their time between design offices, using calculations and software, and construction sites, checking that work matches the plans.",
+      "responsibilities": [
+        "Design structures and infrastructure",
+        "Calculate loads, materials and costs",
+        "Supervise construction work on site",
+        "Check safety and quality standards",
+        "Coordinate with architects, contractors and authorities"
+      ],
+      "dayInLife": "The morning may be spent in the office reviewing drawings and calculations for a new building. In the afternoon the engineer visits a site, inspects work with the contractor and solves a problem that has come up during construction.",
+      "skills": [
+        "Mathematics and physics",
+        "Technical drawing and design software",
+        "Project management",
+        "Problem solving",
+        "Leadership on site"
+      ],
+      "subjects": [
+        "Mathematics",
+        "Physics",
+        "Chemistry",
+        "Technical Drawing (if available)"
+      ],
+      "educationRoutes": [
+        {
+          "country": "RW",
+          "type": "UNIVERSITY",
+          "institution": "University of Rwanda, College of Science and Technology",
+          "programme": "Civil Engineering programme",
+          "notes": "Not yet verified. Confirm the current programme name, entry requirements and intake with the institution and with the Higher Education Council (HEC) before applying.",
+          "verified": false,
+          "sourceUrl": null
+        },
+        {
+          "country": "RW",
+          "type": "TVET",
+          "institution": "Rwanda Polytechnic",
+          "programme": "Diploma programmes in Civil Engineering or Construction",
+          "notes": "Not yet verified. Confirm the current programme, campus and entry requirements with Rwanda Polytechnic or the Rwanda TVET Board before applying.",
+          "verified": false,
+          "sourceUrl": null
+        }
+      ],
+      "qualifications": [
+        "Bachelor's degree in Civil Engineering",
+        "Advanced Diploma in Civil Engineering (TVET route)",
+        "Registration with the national engineers' institution"
+      ],
+      "opportunities": [
+        "Construction companies",
+        "Government infrastructure projects",
+        "Consulting firms",
+        "Water and sanitation projects"
+      ],
+      "progression": [
+        "Site or graduate engineer",
+        "Civil engineer",
+        "Senior engineer",
+        "Project manager",
+        "Director of engineering"
+      ],
+      "profile": {
+        "ANALYTICAL": 0.8,
+        "TECHNICAL": 0.7,
+        "CREATIVE": 0.4,
+        "SOCIAL": 0.3,
+        "COMMUNICATION": 0.5,
+        "LEADERSHIP": 0.6,
+        "PRACTICAL": 0.8,
+        "NATURE": 0.5,
+        "ORGANISATION": 0.6,
+        "CARING": 0.2
+      }
+    },
+    {
+      "id": "electrician",
+      "title": "Electrician",
+      "category": "Skilled trades",
+      "overview": "Installs, maintains and repairs electrical systems in homes, buildings and industry.",
+      "description": "Electricians wire new buildings, install lighting and power systems, and find and fix electrical faults. The work is hands-on, practical and in demand wherever there is construction or electrification.",
+      "responsibilities": [
+        "Read electrical drawings and plans",
+        "Install wiring, sockets, lighting and panels",
+        "Test systems for safety",
+        "Find and repair faults",
+        "Follow safety regulations"
+      ],
+      "dayInLife": "An electrician might start by collecting materials, then spend the day on a building site running cables and installing a distribution board. Later they test the installation and explain to the client how to use it safely.",
+      "skills": [
+        "Practical, hands-on ability",
+        "Understanding of circuits and safety",
+        "Reading technical drawings",
+        "Problem solving",
+        "Reliability"
+      ],
+      "subjects": [
+        "Physics",
+        "Mathematics",
+        "Electricity / Electronics (TVET)",
+        "English"
+      ],
+      "educationRoutes": [
+        {
+          "country": "RW",
+          "type": "TVET",
+          "institution": "Rwanda Polytechnic",
+          "programme": "Diploma programmes in Electrical Technology",
+          "notes": "Not yet verified. Confirm the current programme, campus and entry requirements with Rwanda Polytechnic or the Rwanda TVET Board before applying.",
+          "verified": false,
+          "sourceUrl": null
+        },
+        {
+          "country": "RW",
+          "type": "TVET",
+          "institution": "Technical Secondary Schools (TSS)",
+          "programme": "Electrical installation trades",
+          "notes": "Not yet verified. Confirm the current programme, campus and entry requirements with Rwanda Polytechnic or the Rwanda TVET Board before applying.",
+          "verified": false,
+          "sourceUrl": null
+        }
+      ],
+      "qualifications": [
+        "TVET certificate or diploma in Electrical Technology",
+        "Practical apprenticeship",
+        "Licensing as required by national regulations"
+      ],
+      "opportunities": [
+        "Construction and housing",
+        "Energy and electrification projects",
+        "Factories and maintenance teams",
+        "Self-employment"
+      ],
+      "progression": [
+        "Apprentice",
+        "Electrician",
+        "Senior electrician or supervisor",
+        "Electrical contractor",
+        "Business owner"
+      ],
+      "profile": {
+        "ANALYTICAL": 0.5,
+        "TECHNICAL": 0.7,
+        "CREATIVE": 0.2,
+        "SOCIAL": 0.3,
+        "COMMUNICATION": 0.3,
+        "LEADERSHIP": 0.2,
+        "PRACTICAL": 1.0,
+        "NATURE": 0.3,
+        "ORGANISATION": 0.5,
+        "CARING": 0.2
+      }
+    },
+    {
+      "id": "accountant",
+      "title": "Accountant",
+      "category": "Business and Finance",
+      "overview": "Records, checks and explains the money flowing in and out of organisations.",
+      "description": "Accountants prepare financial statements, manage budgets, handle tax and make sure records are accurate and follow the law. Their advice helps managers plan and make decisions.",
+      "responsibilities": [
+        "Record and check financial transactions",
+        "Prepare financial statements and reports",
+        "Manage budgets and forecasts",
+        "Prepare tax returns",
+        "Support audits"
+      ],
+      "dayInLife": "An accountant may start by reconciling the bank accounts, then prepare a monthly report for management. Later they answer questions from colleagues about expenses and check figures before a deadline.",
+      "skills": [
+        "Numeracy and accuracy",
+        "Organisation",
+        "Spreadsheets and accounting software",
+        "Integrity",
+        "Explaining numbers clearly"
+      ],
+      "subjects": [
+        "Mathematics",
+        "Economics",
+        "Entrepreneurship",
+        "English"
+      ],
+      "educationRoutes": [
+        {
+          "country": "RW",
+          "type": "UNIVERSITY",
+          "institution": "University of Rwanda, College of Business and Economics",
+          "programme": "Accounting and finance programmes",
+          "notes": "Not yet verified. Confirm the current programme name, entry requirements and intake with the institution and with the Higher Education Council (HEC) before applying.",
+          "verified": false,
+          "sourceUrl": null
+        }
+      ],
+      "qualifications": [
+        "Bachelor's degree in Accounting or Finance",
+        "Professional certification through the Institute of Certified Public Accountants of Rwanda (iCPAR)",
+        "Accounting software skills"
+      ],
+      "opportunities": [
+        "Banks and financial institutions",
+        "Audit and tax firms",
+        "Government and NGOs",
+        "Any business that keeps accounts"
+      ],
+      "progression": [
+        "Accounts assistant",
+        "Accountant",
+        "Senior accountant",
+        "Finance manager",
+        "Chief finance officer"
+      ],
+      "profile": {
+        "ANALYTICAL": 0.9,
+        "TECHNICAL": 0.5,
+        "CREATIVE": 0.1,
+        "SOCIAL": 0.3,
+        "COMMUNICATION": 0.5,
+        "LEADERSHIP": 0.4,
+        "PRACTICAL": 0.1,
+        "NATURE": 0.0,
+        "ORGANISATION": 1.0,
+        "CARING": 0.1
+      }
+    },
+    {
+      "id": "secondary-teacher",
+      "title": "Secondary School Teacher",
+      "category": "Education",
+      "overview": "Teaches a subject to students and helps them grow as learners and people.",
+      "description": "Teachers plan lessons, explain ideas, assess progress and support students who struggle. Good teachers shape how young people think about their future, often far beyond the subject they teach.",
+      "responsibilities": [
+        "Plan and deliver lessons",
+        "Mark work and track progress",
+        "Support students who need extra help",
+        "Communicate with parents",
+        "Take part in school activities"
+      ],
+      "dayInLife": "The day is spent teaching several classes, each needing different energy. Between lessons the teacher marks work, prepares materials and talks with a student who needs help. After school there may be a club or a staff meeting.",
+      "skills": [
+        "Clear communication",
+        "Patience and empathy",
+        "Subject knowledge",
+        "Organisation and planning",
+        "Leading a group"
+      ],
+      "subjects": [
+        "The subject you want to teach",
+        "English or Kinyarwanda",
+        "Mathematics"
+      ],
+      "educationRoutes": [
+        {
+          "country": "RW",
+          "type": "UNIVERSITY",
+          "institution": "University of Rwanda, College of Education",
+          "programme": "Education degree programmes in a teaching subject",
+          "notes": "Not yet verified. Confirm the current programme name, entry requirements and intake with the institution and with the Higher Education Council (HEC) before applying.",
+          "verified": false,
+          "sourceUrl": null
+        }
+      ],
+      "qualifications": [
+        "Bachelor's degree in Education",
+        "Teaching qualification and registration as required",
+        "Continuous professional development"
+      ],
+      "opportunities": [
+        "Public and private schools",
+        "International schools",
+        "Education NGOs",
+        "Curriculum and training roles"
+      ],
+      "progression": [
+        "Teacher",
+        "Senior teacher or head of department",
+        "Deputy head teacher",
+        "Head teacher",
+        "Education officer"
+      ],
+      "profile": {
+        "ANALYTICAL": 0.5,
+        "TECHNICAL": 0.3,
+        "CREATIVE": 0.6,
+        "SOCIAL": 0.9,
+        "COMMUNICATION": 1.0,
+        "LEADERSHIP": 0.7,
+        "PRACTICAL": 0.2,
+        "NATURE": 0.2,
+        "ORGANISATION": 0.5,
+        "CARING": 0.8
+      }
+    },
+    {
+      "id": "agronomist",
+      "title": "Agronomist",
+      "category": "Agriculture and Environment",
+      "overview": "Uses science to help farmers grow more and better food while protecting the land.",
+      "description": "Agronomists study soils, crops and farming methods. They advise farmers on seeds, fertiliser and pest control, run field trials and support programmes that improve food security.",
+      "responsibilities": [
+        "Test soils and advise on crop choices",
+        "Run field trials of seeds and methods",
+        "Train farmers and cooperatives",
+        "Monitor pests and diseases",
+        "Promote sustainable land use"
+      ],
+      "dayInLife": "An agronomist may spend the morning visiting farms, checking crops and talking with a cooperative about a pest problem. The afternoon could be spent recording trial results and preparing a short training session for farmers.",
+      "skills": [
+        "Biology and chemistry",
+        "Fieldwork and practical skills",
+        "Data recording",
+        "Training and communication",
+        "Care for communities and the environment"
+      ],
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Geography",
+        "Mathematics"
+      ],
+      "educationRoutes": [
+        {
+          "country": "RW",
+          "type": "UNIVERSITY",
+          "institution": "University of Rwanda, College of Agriculture, Animal Sciences and Veterinary Medicine",
+          "programme": "Agriculture and crop science programmes",
+          "notes": "Not yet verified. Confirm the current programme name, entry requirements and intake with the institution and with the Higher Education Council (HEC) before applying.",
+          "verified": false,
+          "sourceUrl": null
+        }
+      ],
+      "qualifications": [
+        "Bachelor's degree in Agronomy, Crop Science or Agriculture",
+        "Postgraduate study for research roles"
+      ],
+      "opportunities": [
+        "Agriculture boards and ministries",
+        "Agribusiness companies",
+        "NGOs and food security programmes",
+        "Research institutes"
+      ],
+      "progression": [
+        "Field agronomist",
+        "Agronomist",
+        "Senior agronomist or researcher",
+        "Programme manager",
+        "Director of agriculture programmes"
+      ],
+      "profile": {
+        "ANALYTICAL": 0.6,
+        "TECHNICAL": 0.4,
+        "CREATIVE": 0.3,
+        "SOCIAL": 0.5,
+        "COMMUNICATION": 0.5,
+        "LEADERSHIP": 0.4,
+        "PRACTICAL": 0.7,
+        "NATURE": 1.0,
+        "ORGANISATION": 0.4,
+        "CARING": 0.5
+      }
+    },
+    {
+      "id": "business-manager",
+      "title": "Business Manager / Entrepreneur",
+      "category": "Business and Finance",
+      "overview": "Leads people and resources to start, run and grow a business or organisation.",
+      "description": "Business managers and entrepreneurs set goals, make decisions, manage teams and money, and find new opportunities. Entrepreneurs take the extra step of creating a new business from an idea.",
+      "responsibilities": [
+        "Set goals and plans",
+        "Lead and motivate a team",
+        "Manage budgets and resources",
+        "Build relationships with customers and partners",
+        "Solve problems and make decisions"
+      ],
+      "dayInLife": "A manager's day is full of people: a morning meeting with the team, a call with a supplier, a review of sales figures and a discussion about a new product idea. Decisions made today shape next month's results.",
+      "skills": [
+        "Leadership",
+        "Communication and negotiation",
+        "Planning and organisation",
+        "Financial understanding",
+        "Resilience"
+      ],
+      "subjects": [
+        "Entrepreneurship",
+        "Economics",
+        "Mathematics",
+        "English"
+      ],
+      "educationRoutes": [
+        {
+          "country": "RW",
+          "type": "UNIVERSITY",
+          "institution": "University of Rwanda, College of Business and Economics",
+          "programme": "Business and management programmes",
+          "notes": "Not yet verified. Confirm the current programme name, entry requirements and intake with the institution and with the Higher Education Council (HEC) before applying.",
+          "verified": false,
+          "sourceUrl": null
+        }
+      ],
+      "qualifications": [
+        "Bachelor's degree in Business, Management or Economics",
+        "Practical experience, internships or running a small venture",
+        "MBA (optional, later in career)"
+      ],
+      "opportunities": [
+        "Starting your own business",
+        "Management in private companies",
+        "Cooperatives and NGOs",
+        "Start-up and innovation hubs"
+      ],
+      "progression": [
+        "Team member or assistant manager",
+        "Manager",
+        "Senior manager",
+        "Director",
+        "Founder or chief executive"
+      ],
+      "profile": {
+        "ANALYTICAL": 0.6,
+        "TECHNICAL": 0.3,
+        "CREATIVE": 0.5,
+        "SOCIAL": 0.7,
+        "COMMUNICATION": 0.9,
+        "LEADERSHIP": 1.0,
+        "PRACTICAL": 0.3,
+        "NATURE": 0.1,
+        "ORGANISATION": 0.7,
+        "CARING": 0.3
+      }
+    }
+  ]
+}

@@ -1,0 +1,796 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "q01",
+      "text": "Which school activity do you enjoy most?",
+      "category": "Interests",
+      "options": [
+        {
+          "id": "q01a",
+          "text": "Solving maths or logic problems",
+          "weights": {
+            "ANALYTICAL": 2.0,
+            "ORGANISATION": 1.0
+          }
+        },
+        {
+          "id": "q01b",
+          "text": "Building or fixing things in a workshop or lab",
+          "weights": {
+            "PRACTICAL": 2.0,
+            "TECHNICAL": 1.0
+          }
+        },
+        {
+          "id": "q01c",
+          "text": "Drawing, music or drama",
+          "weights": {
+            "CREATIVE": 2.0,
+            "COMMUNICATION": 1.0
+          }
+        },
+        {
+          "id": "q01d",
+          "text": "Helping classmates understand a lesson",
+          "weights": {
+            "CARING": 1.0,
+            "SOCIAL": 1.0,
+            "COMMUNICATION": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "text": "How do you feel about computers and technology?",
+      "category": "Technical interests",
+      "options": [
+        {
+          "id": "q02a",
+          "text": "I like coding or figuring out how apps work",
+          "weights": {
+            "TECHNICAL": 2.0,
+            "ANALYTICAL": 1.0
+          }
+        },
+        {
+          "id": "q02b",
+          "text": "I like using technology to create designs or media",
+          "weights": {
+            "CREATIVE": 2.0,
+            "TECHNICAL": 1.0
+          }
+        },
+        {
+          "id": "q02c",
+          "text": "Technology is useful, but I prefer working with people",
+          "weights": {
+            "SOCIAL": 2.0,
+            "COMMUNICATION": 1.0
+          }
+        },
+        {
+          "id": "q02d",
+          "text": "I prefer tools and machines I can touch",
+          "weights": {
+            "PRACTICAL": 2.0,
+            "TECHNICAL": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "text": "Where would you most like to work?",
+      "category": "Working environment",
+      "options": [
+        {
+          "id": "q03a",
+          "text": "An office with a computer",
+          "weights": {
+            "TECHNICAL": 1.0,
+            "ORGANISATION": 2.0
+          }
+        },
+        {
+          "id": "q03b",
+          "text": "A hospital or clinic",
+          "weights": {
+            "CARING": 2.0,
+            "SOCIAL": 1.0
+          }
+        },
+        {
+          "id": "q03c",
+          "text": "Outdoors on farms, building sites or in nature",
+          "weights": {
+            "NATURE": 2.0,
+            "PRACTICAL": 1.0
+          }
+        },
+        {
+          "id": "q03d",
+          "text": "A studio or creative space",
+          "weights": {
+            "CREATIVE": 2.0,
+            "COMMUNICATION": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "text": "When you face a difficult problem, you usually...",
+      "category": "Problem solving",
+      "options": [
+        {
+          "id": "q04a",
+          "text": "Break it into steps and look at the facts",
+          "weights": {
+            "ANALYTICAL": 2.0,
+            "ORGANISATION": 1.0
+          }
+        },
+        {
+          "id": "q04b",
+          "text": "Try things with your hands until it works",
+          "weights": {
+            "PRACTICAL": 2.0,
+            "ANALYTICAL": 1.0
+          }
+        },
+        {
+          "id": "q04c",
+          "text": "Talk it through with other people",
+          "weights": {
+            "SOCIAL": 1.0,
+            "COMMUNICATION": 2.0
+          }
+        },
+        {
+          "id": "q04d",
+          "text": "Look for a new, creative angle",
+          "weights": {
+            "CREATIVE": 2.0,
+            "ANALYTICAL": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "text": "Which role do you usually take in a group project?",
+      "category": "Teamwork",
+      "options": [
+        {
+          "id": "q05a",
+          "text": "I organise the plan and lead the team",
+          "weights": {
+            "LEADERSHIP": 2.0,
+            "ORGANISATION": 1.0
+          }
+        },
+        {
+          "id": "q05b",
+          "text": "I present our work to the class",
+          "weights": {
+            "COMMUNICATION": 2.0,
+            "LEADERSHIP": 1.0
+          }
+        },
+        {
+          "id": "q05c",
+          "text": "I do the research and analysis",
+          "weights": {
+            "ANALYTICAL": 2.0,
+            "ORGANISATION": 1.0
+          }
+        },
+        {
+          "id": "q05d",
+          "text": "I make the slides and visuals look great",
+          "weights": {
+            "CREATIVE": 2.0,
+            "TECHNICAL": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "text": "A friend is unwell. What do you do first?",
+      "category": "Caring",
+      "options": [
+        {
+          "id": "q06a",
+          "text": "Look after them and check how they feel",
+          "weights": {
+            "CARING": 2.0,
+            "SOCIAL": 1.0
+          }
+        },
+        {
+          "id": "q06b",
+          "text": "Find out what might be wrong and why",
+          "weights": {
+            "ANALYTICAL": 2.0,
+            "CARING": 1.0
+          }
+        },
+        {
+          "id": "q06c",
+          "text": "Organise others to help with their tasks",
+          "weights": {
+            "LEADERSHIP": 1.0,
+            "ORGANISATION": 1.0,
+            "SOCIAL": 1.0
+          }
+        },
+        {
+          "id": "q06d",
+          "text": "Cheer them up with something you made",
+          "weights": {
+            "CREATIVE": 2.0,
+            "CARING": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "text": "Which group of subjects comes most easily to you?",
+      "category": "Subjects",
+      "options": [
+        {
+          "id": "q07a",
+          "text": "Mathematics and Physics",
+          "weights": {
+            "ANALYTICAL": 2.0,
+            "TECHNICAL": 1.0
+          }
+        },
+        {
+          "id": "q07b",
+          "text": "Biology and Chemistry",
+          "weights": {
+            "CARING": 1.0,
+            "ANALYTICAL": 1.0,
+            "NATURE": 1.0
+          }
+        },
+        {
+          "id": "q07c",
+          "text": "Languages, History and Literature",
+          "weights": {
+            "COMMUNICATION": 2.0,
+            "SOCIAL": 1.0
+          }
+        },
+        {
+          "id": "q07d",
+          "text": "Art, Music or Design",
+          "weights": {
+            "CREATIVE": 3.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "text": "On a free weekend you would rather...",
+      "category": "Preferred activities",
+      "options": [
+        {
+          "id": "q08a",
+          "text": "Play strategy games or solve puzzles",
+          "weights": {
+            "ANALYTICAL": 2.0,
+            "TECHNICAL": 1.0
+          }
+        },
+        {
+          "id": "q08b",
+          "text": "Spend time outdoors, gardening or hiking",
+          "weights": {
+            "NATURE": 2.0,
+            "PRACTICAL": 1.0
+          }
+        },
+        {
+          "id": "q08c",
+          "text": "Volunteer in your community",
+          "weights": {
+            "CARING": 2.0,
+            "SOCIAL": 1.0
+          }
+        },
+        {
+          "id": "q08d",
+          "text": "Make videos, art or music",
+          "weights": {
+            "CREATIVE": 2.0,
+            "TECHNICAL": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "text": "How do you feel about taking charge?",
+      "category": "Leadership",
+      "options": [
+        {
+          "id": "q09a",
+          "text": "I enjoy leading and making decisions",
+          "weights": {
+            "LEADERSHIP": 2.0,
+            "COMMUNICATION": 1.0
+          }
+        },
+        {
+          "id": "q09b",
+          "text": "I prefer being a reliable team member",
+          "weights": {
+            "SOCIAL": 1.0,
+            "ORGANISATION": 2.0
+          }
+        },
+        {
+          "id": "q09c",
+          "text": "I like to lead by being the expert",
+          "weights": {
+            "ANALYTICAL": 2.0,
+            "LEADERSHIP": 1.0
+          }
+        },
+        {
+          "id": "q09d",
+          "text": "I prefer working on my own tasks",
+          "weights": {
+            "PRACTICAL": 1.0,
+            "ANALYTICAL": 1.0,
+            "CREATIVE": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "text": "How do you feel about checking details and keeping records?",
+      "category": "Work preferences",
+      "options": [
+        {
+          "id": "q10a",
+          "text": "I enjoy it. Accuracy matters",
+          "weights": {
+            "ORGANISATION": 2.0,
+            "ANALYTICAL": 1.0
+          }
+        },
+        {
+          "id": "q10b",
+          "text": "It is fine if it helps people",
+          "weights": {
+            "CARING": 1.0,
+            "ORGANISATION": 1.0,
+            "SOCIAL": 1.0
+          }
+        },
+        {
+          "id": "q10c",
+          "text": "I would rather focus on the big picture",
+          "weights": {
+            "LEADERSHIP": 2.0,
+            "CREATIVE": 1.0
+          }
+        },
+        {
+          "id": "q10d",
+          "text": "I would rather be moving and doing",
+          "weights": {
+            "PRACTICAL": 2.0,
+            "NATURE": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "text": "Which task sounds most satisfying?",
+      "category": "Preferred activities",
+      "options": [
+        {
+          "id": "q11a",
+          "text": "Designing the screens of a mobile app",
+          "weights": {
+            "CREATIVE": 2.0,
+            "TECHNICAL": 1.0
+          }
+        },
+        {
+          "id": "q11b",
+          "text": "Finding a pattern in a large set of numbers",
+          "weights": {
+            "ANALYTICAL": 2.0,
+            "TECHNICAL": 1.0
+          }
+        },
+        {
+          "id": "q11c",
+          "text": "Teaching a skill to someone younger",
+          "weights": {
+            "COMMUNICATION": 1.0,
+            "CARING": 1.0,
+            "SOCIAL": 1.0
+          }
+        },
+        {
+          "id": "q11d",
+          "text": "Wiring a circuit or repairing an engine",
+          "weights": {
+            "PRACTICAL": 2.0,
+            "TECHNICAL": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "text": "How important are agriculture and the environment to you?",
+      "category": "Areas of interest",
+      "options": [
+        {
+          "id": "q12a",
+          "text": "Very. I would like to work with crops, animals or nature",
+          "weights": {
+            "NATURE": 2.0,
+            "PRACTICAL": 1.0
+          }
+        },
+        {
+          "id": "q12b",
+          "text": "I would like to use science to improve food or health",
+          "weights": {
+            "ANALYTICAL": 1.0,
+            "NATURE": 1.0,
+            "CARING": 1.0
+          }
+        },
+        {
+          "id": "q12c",
+          "text": "They matter, but I prefer working in offices",
+          "weights": {
+            "ORGANISATION": 2.0,
+            "COMMUNICATION": 1.0
+          }
+        },
+        {
+          "id": "q12d",
+          "text": "I would like to build roads and buildings that serve communities",
+          "weights": {
+            "PRACTICAL": 1.0,
+            "TECHNICAL": 1.0,
+            "LEADERSHIP": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "text": "How comfortable are you speaking to an audience?",
+      "category": "Communication",
+      "options": [
+        {
+          "id": "q13a",
+          "text": "Very comfortable. I enjoy it",
+          "weights": {
+            "COMMUNICATION": 2.0,
+            "LEADERSHIP": 1.0
+          }
+        },
+        {
+          "id": "q13b",
+          "text": "Comfortable with small groups",
+          "weights": {
+            "SOCIAL": 2.0,
+            "COMMUNICATION": 1.0
+          }
+        },
+        {
+          "id": "q13c",
+          "text": "I prefer writing or showing my work",
+          "weights": {
+            "CREATIVE": 1.0,
+            "ORGANISATION": 1.0,
+            "ANALYTICAL": 1.0
+          }
+        },
+        {
+          "id": "q13d",
+          "text": "I prefer letting my work speak for itself",
+          "weights": {
+            "PRACTICAL": 1.0,
+            "TECHNICAL": 1.0,
+            "ANALYTICAL": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "text": "Which compliment would make you proudest?",
+      "category": "Creativity",
+      "options": [
+        {
+          "id": "q14a",
+          "text": "That is a really original idea",
+          "weights": {
+            "CREATIVE": 2.0,
+            "COMMUNICATION": 1.0
+          }
+        },
+        {
+          "id": "q14b",
+          "text": "Your analysis was spot on",
+          "weights": {
+            "ANALYTICAL": 2.0,
+            "ORGANISATION": 1.0
+          }
+        },
+        {
+          "id": "q14c",
+          "text": "You made me feel cared for",
+          "weights": {
+            "CARING": 2.0,
+            "SOCIAL": 1.0
+          }
+        },
+        {
+          "id": "q14d",
+          "text": "You built that really well",
+          "weights": {
+            "PRACTICAL": 2.0,
+            "TECHNICAL": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "text": "Which strength do other people notice in you?",
+      "category": "Strengths",
+      "options": [
+        {
+          "id": "q15a",
+          "text": "Patience and kindness",
+          "weights": {
+            "CARING": 2.0,
+            "SOCIAL": 1.0
+          }
+        },
+        {
+          "id": "q15b",
+          "text": "Logic and accuracy",
+          "weights": {
+            "ANALYTICAL": 2.0,
+            "ORGANISATION": 1.0
+          }
+        },
+        {
+          "id": "q15c",
+          "text": "Confidence and persuasion",
+          "weights": {
+            "LEADERSHIP": 2.0,
+            "COMMUNICATION": 1.0
+          }
+        },
+        {
+          "id": "q15d",
+          "text": "Imagination and style",
+          "weights": {
+            "CREATIVE": 2.0,
+            "COMMUNICATION": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "text": "What pace of work suits you best?",
+      "category": "Working environment",
+      "options": [
+        {
+          "id": "q16a",
+          "text": "Calm, focused work at a desk",
+          "weights": {
+            "ORGANISATION": 2.0,
+            "ANALYTICAL": 1.0
+          }
+        },
+        {
+          "id": "q16b",
+          "text": "Busy, with lots of different people",
+          "weights": {
+            "SOCIAL": 2.0,
+            "COMMUNICATION": 1.0
+          }
+        },
+        {
+          "id": "q16c",
+          "text": "Active, moving between different sites",
+          "weights": {
+            "PRACTICAL": 2.0,
+            "NATURE": 1.0
+          }
+        },
+        {
+          "id": "q16d",
+          "text": "Flexible, one project at a time",
+          "weights": {
+            "CREATIVE": 1.0,
+            "TECHNICAL": 1.0,
+            "LEADERSHIP": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "text": "What would you rather learn next?",
+      "category": "Technical interests",
+      "options": [
+        {
+          "id": "q17a",
+          "text": "A programming language",
+          "weights": {
+            "TECHNICAL": 2.0,
+            "ANALYTICAL": 1.0
+          }
+        },
+        {
+          "id": "q17b",
+          "text": "First aid and basic health care",
+          "weights": {
+            "CARING": 2.0,
+            "PRACTICAL": 1.0
+          }
+        },
+        {
+          "id": "q17c",
+          "text": "Public speaking or a new language",
+          "weights": {
+            "COMMUNICATION": 2.0,
+            "SOCIAL": 1.0
+          }
+        },
+        {
+          "id": "q17d",
+          "text": "Electrical installation or construction skills",
+          "weights": {
+            "PRACTICAL": 2.0,
+            "TECHNICAL": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "text": "What would make a job meaningful for you?",
+      "category": "Personal preferences",
+      "options": [
+        {
+          "id": "q18a",
+          "text": "Improving people's health and wellbeing",
+          "weights": {
+            "CARING": 2.0,
+            "SOCIAL": 1.0
+          }
+        },
+        {
+          "id": "q18b",
+          "text": "Building technology that many people use",
+          "weights": {
+            "TECHNICAL": 2.0,
+            "CREATIVE": 1.0
+          }
+        },
+        {
+          "id": "q18c",
+          "text": "Growing a business or an organisation",
+          "weights": {
+            "LEADERSHIP": 2.0,
+            "ORGANISATION": 1.0
+          }
+        },
+        {
+          "id": "q18d",
+          "text": "Protecting nature and feeding communities",
+          "weights": {
+            "NATURE": 2.0,
+            "CARING": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "text": "A school event is badly organised. You...",
+      "category": "Problem solving",
+      "options": [
+        {
+          "id": "q19a",
+          "text": "Make a schedule and give everyone a role",
+          "weights": {
+            "LEADERSHIP": 2.0,
+            "ORGANISATION": 1.0
+          }
+        },
+        {
+          "id": "q19b",
+          "text": "Design posters and a clear message",
+          "weights": {
+            "CREATIVE": 2.0,
+            "COMMUNICATION": 1.0
+          }
+        },
+        {
+          "id": "q19c",
+          "text": "Fix the sound system and set up the equipment",
+          "weights": {
+            "PRACTICAL": 2.0,
+            "TECHNICAL": 1.0
+          }
+        },
+        {
+          "id": "q19d",
+          "text": "Welcome guests and make sure everyone is comfortable",
+          "weights": {
+            "CARING": 1.0,
+            "SOCIAL": 2.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "text": "In ten years, where do you see yourself?",
+      "category": "Personal preferences",
+      "options": [
+        {
+          "id": "q20a",
+          "text": "Leading a team or my own company",
+          "weights": {
+            "LEADERSHIP": 2.0,
+            "SOCIAL": 1.0
+          }
+        },
+        {
+          "id": "q20b",
+          "text": "Being an expert specialist in my field",
+          "weights": {
+            "ANALYTICAL": 2.0,
+            "ORGANISATION": 1.0
+          }
+        },
+        {
+          "id": "q20c",
+          "text": "Creating things that people see and use",
+          "weights": {
+            "CREATIVE": 2.0,
+            "TECHNICAL": 1.0
+          }
+        },
+        {
+          "id": "q20d",
+          "text": "Working directly with communities",
+          "weights": {
+            "SOCIAL": 1.0,
+            "CARING": 1.0,
+            "NATURE": 1.0
+          }
+        }
+      ]
+    }
+  ]
+}
