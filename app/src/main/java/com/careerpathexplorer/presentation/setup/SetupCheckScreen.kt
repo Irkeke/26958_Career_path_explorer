@@ -118,7 +118,7 @@ fun SetupCheckContent(state: SetupCheckUiState, onRunChecks: () -> Unit, onTestA
                         detail = if (state.firebaseConfigured) {
                             "Connected to project ${state.firebaseProjectId ?: "(unknown id)"}"
                         } else {
-                            "Not configured yet. Add app/google-services.json (see README) and rebuild."
+                            "Not configured yet. Add app/google-services.json (see docs/SETUP.md) and rebuild."
                         },
                     )
                     StatusRow(

@@ -38,7 +38,7 @@ fun Throwable.toUserMessage(): String = when (this) {
     }
     is QuotaExceededException -> "The assistant is busy right now (usage limit reached). Please try again in a minute."
     is APINotConfiguredException, is ServiceDisabledException ->
-        "The AI assistant isn't switched on for this Firebase project yet. In the Firebase console, open AI Logic and click Get started (see README)."
+        "The AI assistant isn't switched on for this Firebase project yet. In the Firebase console, open AI Logic and click Get started (see docs/SETUP.md)."
     is PromptBlockedException, is ResponseStoppedException ->
         "The assistant couldn't answer that question. Please ask about careers, subjects or study routes."
     is RequestTimeoutException, is TimeoutCancellationException -> "The assistant took too long to answer. Please try again."

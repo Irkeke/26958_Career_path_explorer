@@ -1,137 +1,70 @@
 # Career Path Explorer
 
-Android app (Kotlin, Jetpack Compose, MVVM, Hilt, Firebase) that helps students discover careers from an interests-and-strengths quiz.
+An Android app that helps students discover careers that fit their interests and strengths, with education routes for Rwanda (university and TVET). Students take a 20-question quiz, get ranked and explained career matches, read detailed career pages, save favourites, compare two careers side by side, and ask an AI career assistant that answers from the app's own career data.
 
-**Current state: Phase 7 (testing) delivered, pending CI. See [docs/TESTING.md](docs/TESTING.md).**
+**Version 1.0.0.** Built with Kotlin, Jetpack Compose, MVVM, Hilt and Firebase (Authentication, Cloud Firestore, AI Logic, App Check).
 
-What works:
+Brand colours: baby blue, baby pink and purple.
 
-- Splash, onboarding, register, login, logout and password reset (Firebase Authentication)
-- 20-question quiz with progress, back/next, required answers and a calculating state
-- Transparent scoring engine (`domain/scoring/ScoringEngine.kt`) with ranked, explained matches
-- Results saved to the student's account and restored after restarts or on a new device
-- Careers and questions read from Cloud Firestore, with the bundled copy in `app/src/main/assets/seed` as the offline fallback
-- Career browser, 12-section career details, favourites synced to Firestore, side-by-side comparison
-- Security rules with field validation, tested against the Firestore emulator on every push
-- Unfinished quizzes are saved on the device per account: "Continue your quiz" on Home, "Continue" or "Start over" on the quiz intro
-- An offline banner on every screen; careers, the quiz and scoring keep working without internet
+## Features at a glance
 
-- AI career assistant (Gemini through Firebase AI Logic), grounded in the app's career data, with quiz results shared only when the student switches it on; chat history saved to the account
-
-## Firestore data model
-
-| Path | Contents | Who can access |
-|---|---|---|
-| `users/{uid}` | userId, fullName, email, createdAt, lastLoginAt | that user only |
-| `users/{uid}/favourites/{careerId}` | careerId, createdAt (doc id = career id, so no duplicates) | that user only |
-| `users/{uid}/quizResults/{autoId}` | answers, topMatches, strengths, counts, completedAt, algorithmVersion (append-only) | that user only |
-| `users/{uid}/chats/main/messages/{autoId}` | role (user/assistant), text, createdAtMillis, createdAt (no edits) | that user only |
-| `careers/{careerId}` | full career record | read: everyone; write: seed workflow only |
-| `quizQuestions/{questionId}` | question, options with dimension weights, order | read: everyone; write: seed workflow only |
-| `meta/content` | data versions and counts | read: everyone; write: seed workflow only |
-
-Quiz results store the **answers**; the app recalculates the matches from them, so stored results always agree with the scoring rules.
-
-## Requirements
-
-- Android Studio (Narwhal 2025.1 or newer, for AGP 8.13)
-- JDK 17 (bundled with Android Studio)
-- Android SDK Platform 35
-- An emulator or device on Android 8.0 (API 26) or newer
-
-## Toolchain versions
-
-| Component | Version |
+| Area | What the student can do |
 |---|---|
-| Android Gradle Plugin | 8.13.2 |
-| Gradle wrapper | 8.14.4 |
-| Kotlin / Compose compiler | 2.4.20 |
-| KSP | 2.3.12 |
-| Compose BOM | 2024.12.01 |
-| Hilt | 2.59, used without its Gradle plugin (explicit `Hilt_` base classes) |
-| Navigation Compose | 2.8.5 |
-| Firebase BoM | 35.2.0 |
+| Account | Register, log in, stay logged in, reset a forgotten password, log out |
+| Quiz | Answer 20 questions with progress, back and next, required answers, and resume an unfinished quiz later |
+| Results | See every career ranked by match percentage, why each one matches, and their three strongest areas |
+| Careers | Browse and search all careers; open a 12-section details page with university and TVET routes |
+| Favourites | Save and remove careers, synced to their account, no duplicates |
+| Compare | Put two different careers side by side, including their personal match scores |
+| AI assistant | Ask career questions; answers come from the app's career data, and quiz results are used only if the student allows it |
+| Offline | The quiz, scoring and career pages work without internet; a banner shows when the phone is offline |
 
-These are a known-compatible set. Android Studio may offer upgrades. Accept them only after the project builds once as-is.
+The full list, mapped to the project brief, is in [docs/FEATURES.md](docs/FEATURES.md).
 
-## Build verification (GitHub Actions)
+## Documentation
 
-Every push to `main` runs `.github/workflows/android.yml`, which has two jobs:
+| Document | Contents |
+|---|---|
+| [docs/SETUP.md](docs/SETUP.md) | How to run the app, Firebase setup, AI assistant and App Check setup, GitHub secrets, troubleshooting |
+| [docs/DATABASE.md](docs/DATABASE.md) | Firestore structure, security rules explained, sample data and seeding |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Layers, packages, navigation, scoring algorithm, AI design, all dependencies |
+| [docs/TESTING.md](docs/TESTING.md) | Unit, security rules, UI and Firebase integration tests, and how to run them |
+| [docs/FEATURES.md](docs/FEATURES.md) | Implemented features, acceptance criteria checklist, assumptions, known limitations, future work |
+| [docs/PHASE1_DESIGN_SPEC.md](docs/PHASE1_DESIGN_SPEC.md) | The design specification the UI was built from |
 
-- **Unit tests and APK**: JVM unit tests, then a debug APK (download it from the run's **Artifacts**).
-- **Firestore security rules tests**: `firestore-tests/rules.test.mjs` against the official Firestore emulator.
+## Quick start
 
-`.github/workflows/seed-firestore.yml` is run by hand to upload careers and questions to Firestore.
+With Android Studio (Narwhal 2025.1 or newer):
 
-## Local verification (if you have Android Studio)
+1. Open this folder in Android Studio and wait for Gradle sync.
+2. Put your Firebase `google-services.json` in `app/` (see [docs/SETUP.md](docs/SETUP.md)). Without it the app still runs on its bundled career data, but sign-in is unavailable.
+3. Run the `app` configuration on an emulator or phone with Android 8.0 or newer.
 
-1. **Open** the `CareerPathExplorer` folder in Android Studio and let Gradle sync finish.
-2. **Build**: *Build → Make Project*, or `./gradlew assembleDebug`.
-3. **Unit tests**: `./gradlew testDebugUnitTest`. Covers scoring, ranking and percentages, seed data, Firestore mapping, input validation, quiz answer processing, favourite management, career search and comparison logic.
-4. **Run** on an emulator or phone. Profile → App diagnostics shows whether Firebase is connected.
+Without Android Studio: every push to `main` builds a debug APK on GitHub Actions (download it from the run's **Artifacts**), which you can run in a browser on [Appetize.io](https://appetize.io). Details are in [docs/SETUP.md](docs/SETUP.md).
 
-If anything fails, copy the full error from the *Build* window and send it back.
+## Continuous integration
 
-## Firebase setup
+Every push to `main` runs three jobs in `.github/workflows/android.yml`:
 
-1. Firebase console → create a project, for example `career-path-explorer`.
-2. Add an Android app with package name `com.careerpathexplorer` and download `google-services.json`.
-3. Save its contents as the GitHub secret `GOOGLE_SERVICES_JSON` (Settings → Secrets and variables → Actions). For local builds, place the file in `app/`. Never commit it.
-4. Enable **Authentication → Email/Password**.
-5. Create a **Cloud Firestore** database in production mode.
-6. **Firestore → Rules**: paste [`firestore.rules`](firestore.rules) and click **Publish**. Re-publish whenever this file changes.
-7. Load careers and questions into Firestore:
-   1. Project settings → **Service accounts** → **Generate new private key**. A JSON file downloads.
-   2. Save its entire contents as the GitHub secret `FIREBASE_SERVICE_ACCOUNT`, then delete the downloaded file. This key has admin access to the project: never commit it or share it.
-   3. Actions → **Seed Firestore** → **Run workflow**.
-8. In the app, Profile → App diagnostics should show Firebase ✓ and "11 careers from Cloud Firestore".
+1. **Unit tests and APK**
+2. **Firestore security rules tests** against the Firestore emulator
+3. **UI and Firebase integration tests** on an Android 14 emulator, next to the Firebase Auth and Firestore emulators, with screenshots of every step
 
-## AI assistant setup
+`.github/workflows/seed-firestore.yml` is run by hand to upload careers and quiz questions to Firestore.
 
-**How it stays secure:** the app contains no AI API key. Requests go to Firebase AI Logic, which keeps the Gemini key on Google's servers, and Firebase only accepts requests carrying a valid **App Check** token, which proves they come from this app. Firebase made App Check mandatory for AI Logic in November 2026.
+## Security in one paragraph
 
-**How answers stay grounded:** every request includes the app's career records and rules telling the model to answer only from them, to say when information is missing, never to invent institutions or admission requirements, and to describe unverified routes as unverified (`domain/assistant/AssistantPrompt.kt`). Quiz results are included only when the student turns on "Use my quiz results".
+No API keys or credentials are in the source code. `google-services.json` and the Firebase service account are stored as GitHub secrets. The AI model is called through Firebase AI Logic, which keeps the Gemini key on Google's servers, and only accepts requests that pass App Check. Firestore security rules let each student read and write only their own data, validate every field, and make careers and questions read-only for the app.
 
-Steps:
-
-1. Firebase console → **AI Logic** → **Get started** → choose **Gemini Developer API** (free on the Spark plan) and confirm.
-2. Firebase console → **App Check** → **Apps** → open the menu (⋮) on the Android app → **Manage debug tokens** → **Add debug token** → **Generate token** → name it `CI debug builds` → **Save**. Copy the token.
-   - If Firebase asks you to register an attestation provider first, choose **Play Integrity** and enter the debug key's SHA-256 fingerprint below.
-3. GitHub → Settings → Secrets and variables → Actions → New repository secret: name `APP_CHECK_DEBUG_TOKEN`, value = the token.
-4. Push (or re-run **Android CI**), install the new APK, then Profile → App diagnostics: **App Check** should be ✓, and **Test the assistant** should reply "OK".
-
-The debug token is built into debug APKs only, so a shared debug APK can use your AI quota until you delete the token in the console. Release builds use Play Integrity instead (`app/src/release`).
-
-**Debug signing key** (`app/debug.keystore`, committed so every build is signed the same way and installs over the previous one):
-
-- SHA-1: `2E:A0:EB:23:62:75:D5:12:2D:40:85:C2:19:54:80:02:6A:80:EB:37`
-- SHA-256: `08:D5:09:D6:B6:26:7B:37:27:06:D6:47:36:C2:6E:09:33:ED:B2:65:E3:E1:FF:F6:A6:37:01:40:6C:55:23:D6`
-
-Models: `gemini-3.5-flash-lite`, then `gemini-3.8-flash` if the first is unavailable (`data/remote/AssistantService.kt`).
-
-## Project layout
-
-```
-app/src/main/java/com/careerpathexplorer/
-├── di/              Hilt modules (Firebase, dispatchers)
-├── data/            local seed, remote sources, DTOs, repositories
-├── domain/          pure-Kotlin models, scoring, validation, use cases
-├── presentation/    one package per feature (Screen + ViewModel + UiState)
-├── navigation/      Routes and AppNavHost
-├── ui/theme         Palette, colors, typography, shapes, spacing
-├── ui/components    shared composables (Phase 3)
-└── utils/
-```
-
-## Phase status
+## Project phases
 
 | Phase | Status |
 |---|---|
-| 1. Design analysis | Done (no Figma access; see spec) |
+| 1. Design analysis | Done (Figma file not accessible; built from the brief and the brand colours) |
 | 2. Project setup | Done |
 | 3. UI, navigation, auth, quiz, scoring, favourites, comparison | Done |
 | 4. Firebase: stored results, Firestore content, profile sync, validated rules, rules tests | Done |
 | 5. Core functionality: saved quiz progress, offline banner, ViewModel unit tests | Done |
 | 6. AI career assistant: Firebase AI Logic, App Check, grounding, consent, chat history | Done |
-| 7. Testing: UI flow tests, Firebase emulator integration tests, screenshots | Delivered, pending CI |
-| 8. Delivery | Next |
+| 7. Testing: UI flow tests, Firebase emulator integration tests, screenshots | Done |
+| 8. Final delivery: documentation, version 1.0.0 | Done |
