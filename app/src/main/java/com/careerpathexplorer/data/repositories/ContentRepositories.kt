@@ -1,14 +1,10 @@
 package com.careerpathexplorer.data.repositories
 
-import com.careerpathexplorer.data.local.SeedDataSource
 import com.careerpathexplorer.domain.models.Career
 import com.careerpathexplorer.domain.models.Question
 import com.careerpathexplorer.domain.models.QuizResult
 import javax.inject.Inject
-import javax.inject.Singleton
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 
 interface CareerRepository {
     suspend fun getCareers(): Result<List<Career>>
@@ -19,34 +15,31 @@ interface QuizRepository {
     suspend fun getQuestions(): Result<List<Question>>
 }
 
-/**
- * Latest quiz result for the current session.
- * Phase 4 adds Firestore persistence so results survive restarts and new devices.
- */
+/** The signed-in student's latest quiz result. */
 interface ResultsRepository {
     val latestResult: StateFlow<QuizResult?>
+
+    /** Set when a result could not be saved to the account; shown once, then cleared. */
+    val syncError: StateFlow<String?>
+
+    /** Shows the result immediately and saves it to the account in the background. */
     fun save(result: QuizResult)
+    fun clearSyncError()
+
+    /** Forgets the in-memory result (used on sign-out). Stored results are kept. */
     fun clear()
 }
 
-class LocalCareerRepository @Inject constructor(
-    private val seed: SeedDataSource,
+class StoreCareerRepository @Inject constructor(
+    private val content: ContentStore,
 ) : CareerRepository {
-    override suspend fun getCareers(): Result<List<Career>> = runCatching { seed.careers() }
+    override suspend fun getCareers(): Result<List<Career>> = runCatching { content.careers() }
     override suspend fun getCareer(id: String): Result<Career?> =
-        runCatching { seed.careers().firstOrNull { it.id == id } }
+        runCatching { content.careers().firstOrNull { it.id == id } }
 }
 
-class LocalQuizRepository @Inject constructor(
-    private val seed: SeedDataSource,
+class StoreQuizRepository @Inject constructor(
+    private val content: ContentStore,
 ) : QuizRepository {
-    override suspend fun getQuestions(): Result<List<Question>> = runCatching { seed.questions() }
-}
-
-@Singleton
-class InMemoryResultsRepository @Inject constructor() : ResultsRepository {
-    private val _latest = MutableStateFlow<QuizResult?>(null)
-    override val latestResult: StateFlow<QuizResult?> = _latest.asStateFlow()
-    override fun save(result: QuizResult) { _latest.value = result }
-    override fun clear() { _latest.value = null }
+    override suspend fun getQuestions(): Result<List<Question>> = runCatching { content.questions() }
 }

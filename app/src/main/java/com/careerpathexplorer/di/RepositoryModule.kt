@@ -5,11 +5,11 @@ import com.careerpathexplorer.data.repositories.CareerRepository
 import com.careerpathexplorer.data.repositories.FavouritesRepository
 import com.careerpathexplorer.data.repositories.FirebaseAuthRepository
 import com.careerpathexplorer.data.repositories.FirestoreFavouritesRepository
-import com.careerpathexplorer.data.repositories.InMemoryResultsRepository
-import com.careerpathexplorer.data.repositories.LocalCareerRepository
-import com.careerpathexplorer.data.repositories.LocalQuizRepository
+import com.careerpathexplorer.data.repositories.FirestoreResultsRepository
 import com.careerpathexplorer.data.repositories.QuizRepository
 import com.careerpathexplorer.data.repositories.ResultsRepository
+import com.careerpathexplorer.data.repositories.StoreCareerRepository
+import com.careerpathexplorer.data.repositories.StoreQuizRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -21,8 +21,8 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 abstract class RepositoryModule {
     @Binds @Singleton abstract fun bindAuth(impl: FirebaseAuthRepository): AuthRepository
-    @Binds @Singleton abstract fun bindCareers(impl: LocalCareerRepository): CareerRepository
-    @Binds @Singleton abstract fun bindQuiz(impl: LocalQuizRepository): QuizRepository
-    @Binds @Singleton abstract fun bindResults(impl: InMemoryResultsRepository): ResultsRepository
+    @Binds @Singleton abstract fun bindCareers(impl: StoreCareerRepository): CareerRepository
+    @Binds @Singleton abstract fun bindQuiz(impl: StoreQuizRepository): QuizRepository
+    @Binds @Singleton abstract fun bindResults(impl: FirestoreResultsRepository): ResultsRepository
     @Binds @Singleton abstract fun bindFavourites(impl: FirestoreFavouritesRepository): FavouritesRepository
 }

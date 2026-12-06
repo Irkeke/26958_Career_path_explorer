@@ -1,24 +1,73 @@
 rules_version = '2';
 
-// Career Path Explorer security rules (Phase 3 baseline; Phase 4 adds field validation).
-// Paste into Firebase console > Firestore Database > Rules > Publish.
+// Career Path Explorer security rules (Phase 4).
+// Publish: Firebase console > Firestore Database > Rules > paste > Publish.
+// Tested by firestore-tests/rules.test.mjs against the Firestore emulator in CI.
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function signedIn() { return request.auth != null; }
     function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function incoming() { return request.resource.data; }
 
-    // Each student can read and write only their own profile and sub-collections
-    // (favourites, quiz results, chats). Nobody can list other users.
+    // ---------- users/{uid}: profile ----------
+    function validProfile(d) {
+      return d.keys().hasOnly(['userId', 'fullName', 'email', 'createdAt', 'lastLoginAt'])
+        && d.userId is string
+        && d.fullName is string && d.fullName.size() > 0 && d.fullName.size() <= 100
+        && d.email is string && d.email.size() <= 254
+        && (!('lastLoginAt' in d) || d.lastLoginAt is timestamp);
+    }
+
     match /users/{uid} {
-      allow read, write: if isOwner(uid);
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && validProfile(incoming())
+        && incoming().userId == uid
+        && incoming().createdAt == request.time;
+      // userId and createdAt can never change after creation.
+      allow update: if isOwner(uid)
+        && validProfile(incoming())
+        && incoming().userId == resource.data.userId
+        && incoming().createdAt == resource.data.createdAt;
+      allow delete: if false;
 
-      match /{subcollection=**} {
+      // ---------- favourites: one document per career, id == careerId ----------
+      match /favourites/{careerId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && incoming().keys().hasOnly(['careerId', 'createdAt'])
+          && incoming().careerId == careerId
+          && careerId.size() <= 100
+          && incoming().createdAt == request.time;
+      }
+
+      // ---------- quiz results: append-only history ----------
+      match /quizResults/{resultId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && incoming().keys().hasOnly(['answers', 'topMatches', 'strengths', 'answeredCount',
+                                    'totalQuestions', 'completedAtMillis', 'completedAt', 'algorithmVersion'])
+          && incoming().answers is map && incoming().answers.size() > 0 && incoming().answers.size() <= 100
+          && incoming().topMatches is list && incoming().topMatches.size() <= 20
+          && incoming().strengths is list && incoming().strengths.size() <= 10
+          && incoming().answeredCount is int && incoming().totalQuestions is int
+          && incoming().answeredCount > 0 && incoming().answeredCount <= incoming().totalQuestions
+          && incoming().completedAtMillis is int
+          && incoming().algorithmVersion is int
+          && incoming().completedAt == request.time;
+        allow update, delete: if false;
+      }
+
+      // ---------- chat history (Phase 6 adds field validation) ----------
+      match /chats/{chatId}/{rest=**} {
         allow read, write: if isOwner(uid);
       }
     }
 
-    // Shared reference data: readable by everyone, never writable from the app.
+    // ---------- shared reference data: read-only for the app ----------
+    // Written only by the "Seed Firestore" GitHub workflow using an admin service account,
+    // which bypasses these rules.
     match /careers/{careerId} {
       allow read: if true;
       allow write: if false;
@@ -27,7 +76,11 @@ service cloud.firestore {
       allow read: if true;
       allow write: if false;
     }
+    match /meta/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
 
-    // Everything else is denied by default.
+    // Anything not matched above is denied.
   }
 }

@@ -1,0 +1,41 @@
+name: Seed Firestore
+
+# Run manually: Actions tab > "Seed Firestore" > Run workflow.
+# Uploads app/src/main/assets/seed/careers.json and questions.json to Cloud Firestore.
+# Needs the repository secret FIREBASE_SERVICE_ACCOUNT (a service account key JSON).
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only validate the data, write nothing'
+        type: boolean
+        default: false
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: scripts/firestore/package-lock.json
+
+      - name: Install
+        run: npm ci --prefix scripts/firestore --no-audit --no-fund
+
+      - name: Upload careers and questions
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node scripts/firestore/seed.mjs --dry-run
+          else
+            node scripts/firestore/seed.mjs
+          fi

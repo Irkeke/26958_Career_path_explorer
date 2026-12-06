@@ -1,0 +1,9 @@
+{
+  "name": "career-path-explorer-seed",
+  "private": true,
+  "type": "module",
+  "description": "Uploads the bundled careers and quiz questions to Cloud Firestore.",
+  "dependencies": {
+    "firebase-admin": "^12.7.0"
+  }
+}

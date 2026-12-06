@@ -2,21 +2,33 @@
 
 Android app (Kotlin, Jetpack Compose, MVVM, Hilt, Firebase) that helps students discover careers from an interests-and-strengths quiz.
 
-**Current state: Phase 3 (UI and navigation) delivered, pending CI build.**
+**Current state: Phase 4 (Firebase) delivered, pending CI.**
 
-What works in this build:
+What works:
 
 - Splash, onboarding, register, login, logout and password reset (Firebase Authentication)
 - 20-question quiz with progress, back/next, required answers and a calculating state
 - Transparent scoring engine (`domain/scoring/ScoringEngine.kt`) with ranked, explained matches
-- Results, career browser with search and category filter, full career details (12 sections)
-- Favourites synced to Firestore (`users/{uid}/favourites/{careerId}`, duplicates impossible)
-- Side-by-side comparison of any two different careers
-- Career and quiz data bundled in `app/src/main/assets/seed`, so the quiz works offline
+- Results saved to the student's account and restored after restarts or on a new device
+- Careers and questions read from Cloud Firestore, with the bundled copy in `app/src/main/assets/seed` as the offline fallback
+- Career browser, 12-section career details, favourites synced to Firestore, side-by-side comparison
+- Security rules with field validation, tested against the Firestore emulator on every push
 
-Not yet: quiz results are kept in memory only (Phase 4 stores them in Firestore), and the AI assistant shows a "not connected" state until Phase 6.
+Not yet: the AI assistant shows a "not connected" state until Phase 6.
 
-Design decisions and the screen inventory: [`docs/PHASE1_DESIGN_SPEC.md`](docs/PHASE1_DESIGN_SPEC.md).
+## Firestore data model
+
+| Path | Contents | Who can access |
+|---|---|---|
+| `users/{uid}` | userId, fullName, email, createdAt, lastLoginAt | that user only |
+| `users/{uid}/favourites/{careerId}` | careerId, createdAt (doc id = career id, so no duplicates) | that user only |
+| `users/{uid}/quizResults/{autoId}` | answers, topMatches, strengths, counts, completedAt, algorithmVersion (append-only) | that user only |
+| `users/{uid}/chats/...` | reserved for Phase 6 | that user only |
+| `careers/{careerId}` | full career record | read: everyone; write: seed workflow only |
+| `quizQuestions/{questionId}` | question, options with dimension weights, order | read: everyone; write: seed workflow only |
+| `meta/content` | data versions and counts | read: everyone; write: seed workflow only |
+
+Quiz results store the **answers**; the app recalculates the matches from them, so stored results always agree with the scoring rules.
 
 ## Requirements
 
@@ -42,7 +54,12 @@ These are a known-compatible set. Android Studio may offer upgrades. Accept them
 
 ## Build verification (GitHub Actions)
 
-Every push to `main` runs `.github/workflows/android.yml`: unit tests, then a debug APK. Download the APK from the run's **Artifacts** section.
+Every push to `main` runs `.github/workflows/android.yml`, which has two jobs:
+
+- **Unit tests and APK**: JVM unit tests, then a debug APK (download it from the run's **Artifacts**).
+- **Firestore security rules tests**: `firestore-tests/rules.test.mjs` against the official Firestore emulator.
+
+`.github/workflows/seed-firestore.yml` is run by hand to upload careers and questions to Firestore.
 
 ## Local verification (if you have Android Studio)
 
@@ -53,17 +70,19 @@ Every push to `main` runs `.github/workflows/android.yml`: unit tests, then a de
 
 If anything fails, copy the full error from the *Build* window and send it back.
 
-## Firebase setup (needed to sign in)
+## Firebase setup
 
-1. Go to the Firebase console and create a project, for example `career-path-explorer`.
-2. Add an Android app with package name `com.careerpathexplorer`.
-3. Download `google-services.json` and place it in `app/` (next to `app/build.gradle.kts`).
-4. In the console, enable **Authentication → Email/Password**.
+1. Firebase console → create a project, for example `career-path-explorer`.
+2. Add an Android app with package name `com.careerpathexplorer` and download `google-services.json`.
+3. Save its contents as the GitHub secret `GOOGLE_SERVICES_JSON` (Settings → Secrets and variables → Actions). For local builds, place the file in `app/`. Never commit it.
+4. Enable **Authentication → Email/Password**.
 5. Create a **Cloud Firestore** database in production mode.
-6. Open **Firestore → Rules**, replace the contents with [`firestore.rules`](firestore.rules) and click **Publish**. Without this, saving favourites fails with a permissions message.
-7. Rebuild. Profile → App diagnostics should show Firebase ✓.
-
-`google-services.json` is not a secret key, but keep it out of public repositories anyway.
+6. **Firestore → Rules**: paste [`firestore.rules`](firestore.rules) and click **Publish**. Re-publish whenever this file changes.
+7. Load careers and questions into Firestore:
+   1. Project settings → **Service accounts** → **Generate new private key**. A JSON file downloads.
+   2. Save its entire contents as the GitHub secret `FIREBASE_SERVICE_ACCOUNT`, then delete the downloaded file. This key has admin access to the project: never commit it or share it.
+   3. Actions → **Seed Firestore** → **Run workflow**.
+8. In the app, Profile → App diagnostics should show Firebase ✓ and "11 careers from Cloud Firestore".
 
 ## Project layout
 
@@ -85,9 +104,9 @@ app/src/main/java/com/careerpathexplorer/
 |---|---|
 | 1. Design analysis | Done (no Figma access; see spec) |
 | 2. Project setup | Done |
-| 3. UI, navigation, auth, quiz, scoring, favourites, comparison | Delivered, pending CI |
-| 4. Firebase hardening (stored results, profile sync, rule tests) | Next |
-| 5. Core feature polish and edge cases | Not started |
+| 3. UI, navigation, auth, quiz, scoring, favourites, comparison | Done |
+| 4. Firebase: stored results, Firestore content, profile sync, validated rules, rules tests | Delivered, pending CI |
+| 5. Core feature polish and edge cases | Next |
 | 6. AI assistant | Not started |
 | 7. Testing | Not started |
 | 8. Delivery | Not started |

@@ -119,6 +119,22 @@ fun SetupCheckContent(state: SetupCheckUiState, onRunChecks: () -> Unit) {
                             "Not configured yet. Add app/google-services.json (see README) and rebuild."
                         },
                     )
+                    StatusRow(
+                        ok = state.signedInEmail != null,
+                        label = "Signed in",
+                        detail = state.signedInEmail ?: "Not signed in",
+                    )
+                    StatusRow(
+                        ok = state.careersFromFirestore,
+                        label = "Career data",
+                        detail = (state.careersSummary ?: "Loading...") +
+                            if (state.careersSummary != null && !state.careersFromFirestore) ". Run the Seed Firestore workflow to load it into the cloud." else "",
+                    )
+                    StatusRow(
+                        ok = state.questionsSummary != null,
+                        label = "Quiz questions",
+                        detail = state.questionsSummary ?: "Loading...",
+                    )
                     Text(
                         text = "Checks run: ${state.checksRun}",
                         style = MaterialTheme.typography.bodySmall,

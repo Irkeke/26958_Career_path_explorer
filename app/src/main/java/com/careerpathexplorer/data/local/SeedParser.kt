@@ -4,6 +4,7 @@ import com.careerpathexplorer.domain.models.Career
 import com.careerpathexplorer.domain.models.Question
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonElement
 
 @Serializable
 data class SeedCareers(val version: Int = 1, val careers: List<Career> = emptyList())
@@ -24,4 +25,10 @@ object SeedParser {
     fun parseCareers(text: String): SeedCareers = json.decodeFromString(SeedCareers.serializer(), text)
 
     fun parseQuestions(text: String): SeedQuestions = json.decodeFromString(SeedQuestions.serializer(), text)
+
+    /** Decodes one Firestore career document (already converted to JSON). */
+    fun careerFrom(element: JsonElement): Career = json.decodeFromJsonElement(Career.serializer(), element)
+
+    /** Decodes one Firestore question document (already converted to JSON). */
+    fun questionFrom(element: JsonElement): Question = json.decodeFromJsonElement(Question.serializer(), element)
 }

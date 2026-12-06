@@ -50,19 +50,20 @@ data class CareerListsUiState(
 @HiltViewModel
 class CareerListsViewModel @Inject constructor(
     private val careerRepository: CareerRepository,
-    results: ResultsRepository,
+    private val results: ResultsRepository,
     private val favourites: FavouritesRepository,
 ) : ViewModel() {
 
     private val local = MutableStateFlow(CareerListsUiState())
 
     val state: StateFlow<CareerListsUiState> =
-        combine(local, results.latestResult, favourites.favouriteIds) { base, result, favs ->
+        combine(local, results.latestResult, favourites.favouriteIds, results.syncError) { base, result, favs, syncError ->
             base.copy(
                 matches = result?.matches?.associateBy { it.career.id }.orEmpty(),
                 rankedMatches = result?.matches.orEmpty(),
                 strengths = result?.strengths.orEmpty(),
                 favouriteIds = favs,
+                message = base.message ?: syncError,
             )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), CareerListsUiState())
 
@@ -88,5 +89,8 @@ class CareerListsViewModel @Inject constructor(
         }
     }
 
-    fun messageShown() = local.update { it.copy(message = null) }
+    fun messageShown() {
+        local.update { it.copy(message = null) }
+        results.clearSyncError()
+    }
 }

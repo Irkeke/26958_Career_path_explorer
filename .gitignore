@@ -11,3 +11,8 @@
 .kotlin/
 # Firebase config: keep out of public repos
 app/google-services.json
+
+# Node tooling for Firestore tests and seeding
+node_modules/
+firebase-debug.log
+firestore-debug.log
