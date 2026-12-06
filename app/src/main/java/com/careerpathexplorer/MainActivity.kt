@@ -8,9 +8,12 @@ import com.careerpathexplorer.navigation.AppNavHost
 import com.careerpathexplorer.ui.theme.CareerPathTheme
 import dagger.hilt.android.AndroidEntryPoint
 
-/** Single activity. All screens are Compose destinations inside [AppNavHost]. */
-@AndroidEntryPoint
-class MainActivity : ComponentActivity() {
+/**
+ * Single activity. All screens are Compose destinations inside [AppNavHost].
+ * Explicit Hilt form (no Gradle plugin): base class in the annotation, extends the generated class.
+ */
+@AndroidEntryPoint(ComponentActivity::class)
+class MainActivity : Hilt_MainActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

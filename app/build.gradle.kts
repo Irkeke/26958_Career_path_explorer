@@ -7,7 +7,6 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
-    alias(libs.plugins.hilt)
 }
 
 // The Google Services plugin fails the build when google-services.json is missing.
@@ -33,7 +32,7 @@ val appCheckDebugToken: String = run {
 
 android {
     namespace = "com.careerpathexplorer"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.careerpathexplorer"

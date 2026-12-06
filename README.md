@@ -48,7 +48,7 @@ Quiz results store the **answers**; the app recalculates the matches from them, 
 | Kotlin / Compose compiler | 2.4.20 |
 | KSP | 2.3.12 |
 | Compose BOM | 2024.12.01 |
-| Hilt | 2.59 (last release supporting AGP 8) |
+| Hilt | 2.59, used without its Gradle plugin (explicit `Hilt_` base classes) |
 | Navigation Compose | 2.8.5 |
 | Firebase BoM | 35.2.0 |
 

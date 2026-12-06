@@ -7,6 +7,8 @@ lifecycle = "2.8.7"
 activityCompose = "1.9.3"
 composeBom = "2024.12.01"
 navigationCompose = "2.8.5"
+# Hilt is used WITHOUT its Gradle plugin (see CareerPathApp.kt), so only the library
+# and KSP processor versions matter here, not the Android Gradle Plugin version.
 hilt = "2.59"
 hiltNavigationCompose = "1.2.0"
 firebaseBom = "35.2.0"
@@ -67,5 +69,4 @@ kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
-hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
