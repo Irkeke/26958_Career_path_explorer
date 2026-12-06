@@ -34,7 +34,7 @@ Quiz results store the **answers**; the app recalculates the matches from them, 
 
 ## Requirements
 
-- Android Studio (Ladybug 2024.2 or newer)
+- Android Studio (Narwhal 2025.1 or newer, for AGP 8.13)
 - JDK 17 (bundled with Android Studio)
 - Android SDK Platform 35
 - An emulator or device on Android 8.0 (API 26) or newer
@@ -43,7 +43,7 @@ Quiz results store the **answers**; the app recalculates the matches from them, 
 
 | Component | Version |
 |---|---|
-| Android Gradle Plugin | 8.7.3 |
+| Android Gradle Plugin | 8.13.2 |
 | Gradle wrapper | 8.14.3 |
 | Kotlin / Compose compiler | 2.4.20 |
 | KSP | 2.3.12 |
