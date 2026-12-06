@@ -1,0 +1,59 @@
+name: Release
+
+# Pushing a version tag (for example: git tag v1.0.0 && git push origin v1.0.0)
+# builds the APK, runs the unit tests, and publishes a GitHub Release with the APK attached.
+on:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: write   # needed to create the Release
+
+jobs:
+  release:
+    name: Build APK and publish Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APP_CHECK_DEBUG_TOKEN: ${{ secrets.APP_CHECK_DEBUG_TOKEN }}
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle (with caching)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Add Firebase config
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+          fi
+
+      - name: Unit tests and APK
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest assembleDebug --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk "career-path-explorer-${GITHUB_REF_NAME}.apk"
+
+      - name: Publish Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<NOTES
+          Career Path Explorer ${GITHUB_REF_NAME}
+
+          **Install:** download \`career-path-explorer-${GITHUB_REF_NAME}.apk\` below on an Android phone (Android 8.0 or newer), open it, and allow installing from this source when asked.
+
+          Features: account sign-up and login, 20-question interests and strengths quiz, ranked and explained career matches, career details with university and TVET routes, favourites, side-by-side comparison, and an AI career assistant.
+          NOTES
+          gh release create "$GITHUB_REF_NAME" "career-path-explorer-${GITHUB_REF_NAME}.apk" \
+            --title "Career Path Explorer ${GITHUB_REF_NAME}" --notes-file notes.md

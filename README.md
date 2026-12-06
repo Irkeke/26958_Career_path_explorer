@@ -1,70 +1,137 @@
+![Career Path Explorer poster](poster.png)
+
 # Career Path Explorer
 
-An Android app that helps students discover careers that fit their interests and strengths, with education routes for Rwanda (university and TVET). Students take a 20-question quiz, get ranked and explained career matches, read detailed career pages, save favourites, compare two careers side by side, and ask an AI career assistant that answers from the app's own career data.
+An Android app that helps secondary school students discover careers that fit their interests and strengths, and shows them where to study in Rwanda.
 
-**Version 1.0.0.** Built with Kotlin, Jetpack Compose, MVVM, Hilt and Firebase (Authentication, Cloud Firestore, AI Logic, App Check).
+![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore%20%7C%20AI%20Logic-FFCA28?logo=firebase&logoColor=black)
+![Architecture](https://img.shields.io/badge/Architecture-MVVM-6C4AB6)
+![Hilt](https://img.shields.io/badge/DI-Hilt-2A73A3)
+![Tests](https://img.shields.io/badge/tests-unit%20%7C%20UI%20%7C%20integration-B8487A)
 
-Brand colours: baby blue, baby pink and purple.
+**[Download](#download)** · **[Features](#features)** · **[Screenshots](#screenshots)** · **[How it is built](#how-it-is-built)** · **[Run it yourself](#run-it-yourself)** · **[Author](#author)**
 
-## Features at a glance
+## Download
 
-| Area | What the student can do |
+<a href="https://github.com/Irkeke/26958_Career_path_explorer/releases/latest"><img src="https://img.shields.io/badge/Download-APK%20v1.0.0-6C4AB6?style=for-the-badge&logo=android&logoColor=white" alt="Download the APK"></a>
+
+<img src="docs/images/download-qr.png" width="150" alt="QR code to the latest release">
+
+Scan the code with an Android phone, download `career-path-explorer-v1.0.0.apk`, open it and allow installing from this source. Needs Android 8.0 or newer.
+
+## Features
+
+**Account**
+- Sign up, log in, stay logged in, reset a forgotten password, log out
+- Clear validation and error messages for every field
+
+**Interests and strengths quiz**
+- 20 questions on interests, strengths, creativity, problem solving, communication, technology and work preferences
+- Progress bar, back and next, required answers, change any answer
+- Unfinished quizzes are saved and can be continued later
+
+**Career matches**
+- Every career scored from your answers and ranked from best to weakest match, as a percentage
+- "Why this matches you" for each career, and your three strongest areas
+- Results saved to your account and restored on any phone
+
+**Careers**
+- Search and filter all careers
+- A details page for each career: overview, responsibilities, a day in the life, skills, school subjects, university and TVET routes, qualifications, opportunities and progression
+- Save careers to favourites, synced to your account
+- Compare two careers side by side, including your match score for each
+
+**AI career assistant**
+- Ask questions about careers, subjects and where to study
+- Answers come only from the app's career data; your quiz results are used only if you allow it
+- Conversation saved to your account
+
+**Works offline**
+- The quiz, scoring and career pages work without internet; a banner shows when you are offline
+
+## Screenshots
+
+**Sign in and home**
+
+<img src="screenshots/02_login_validation.png" width="230"> <img src="screenshots/03_home_signed_in.png" width="230"> <img src="screenshots/09_home_with_results.png" width="230">
+
+**Quiz and results**
+
+<img src="screenshots/04_quiz_intro.png" width="230"> <img src="screenshots/06_quiz_question.png" width="230"> <img src="screenshots/07_results.png" width="230">
+
+**Careers, favourites and comparison**
+
+<img src="screenshots/08_career_details.png" width="230"> <img src="screenshots/10_favourites.png" width="230"> <img src="screenshots/12_compare_side_by_side.png" width="230">
+
+**AI assistant and offline mode**
+
+<img src="screenshots/13_assistant_answer.png" width="230"> <img src="screenshots/14_offline_banner.png" width="230">
+
+## How it is built
+
+| Part | Choice |
 |---|---|
-| Account | Register, log in, stay logged in, reset a forgotten password, log out |
-| Quiz | Answer 20 questions with progress, back and next, required answers, and resume an unfinished quiz later |
-| Results | See every career ranked by match percentage, why each one matches, and their three strongest areas |
-| Careers | Browse and search all careers; open a 12-section details page with university and TVET routes |
-| Favourites | Save and remove careers, synced to their account, no duplicates |
-| Compare | Put two different careers side by side, including their personal match scores |
-| AI assistant | Ask career questions; answers come from the app's career data, and quiz results are used only if the student allows it |
-| Offline | The quiz, scoring and career pages work without internet; a banner shows when the phone is offline |
+| Language and UI | Kotlin, Jetpack Compose, Material 3 |
+| Architecture | MVVM: Compose screens, ViewModels with `StateFlow` UI state, repositories |
+| State management | `StateFlow` in ViewModels, collected with `collectAsStateWithLifecycle` |
+| Dependency injection | Hilt |
+| Navigation | Navigation Compose, one activity |
+| Backend | Firebase Authentication, Cloud Firestore (with security rules), Firebase AI Logic (Gemini) protected by App Check |
+| Local storage | DataStore for saved quiz progress and settings; bundled career data for offline use |
+| Testing | JUnit unit tests, Compose UI tests, Firebase emulator integration tests, Firestore rules tests, all on GitHub Actions |
 
-The full list, mapped to the project brief, is in [docs/FEATURES.md](docs/FEATURES.md).
+**Scoring:** every answer adds points to 10 dimensions (for example analytical thinking, creativity, helping and caring). Your profile is compared with each career's profile using the Pearson correlation and shown as 0 to 100%. The same answers always give the same results, and no match depends on a single answer.
 
-## Documentation
+**Folder structure (layers):**
 
-| Document | Contents |
-|---|---|
-| [docs/SETUP.md](docs/SETUP.md) | How to run the app, Firebase setup, AI assistant and App Check setup, GitHub secrets, troubleshooting |
-| [docs/DATABASE.md](docs/DATABASE.md) | Firestore structure, security rules explained, sample data and seeding |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Layers, packages, navigation, scoring algorithm, AI design, all dependencies |
-| [docs/TESTING.md](docs/TESTING.md) | Unit, security rules, UI and Firebase integration tests, and how to run them |
-| [docs/FEATURES.md](docs/FEATURES.md) | Implemented features, acceptance criteria checklist, assumptions, known limitations, future work |
-| [docs/PHASE1_DESIGN_SPEC.md](docs/PHASE1_DESIGN_SPEC.md) | The design specification the UI was built from |
+```
+app/src/main/java/com/careerpathexplorer/
+├── presentation/   UI layer: one folder per feature (Screen + ViewModel)
+│                   authentication, home, quiz, careers, comparison, chat, profile
+├── navigation/     routes, navigation graph, bottom bar
+├── domain/         pure Kotlin: models, scoring engine, validation, AI prompt rules
+├── data/
+│   ├── repositories/   auth, careers, quiz, results, favourites, chat
+│   ├── remote/         Firestore, AI assistant, network monitor
+│   └── local/          bundled career data, DataStore
+├── di/             Hilt modules
+├── ui/             theme (baby blue, baby pink, purple) and shared components
+└── utils/          user-friendly error messages
+```
 
-## Quick start
+More detail: [architecture](docs/ARCHITECTURE.md) · [database and security rules](docs/DATABASE.md) · [testing](docs/TESTING.md) · [features checklist](docs/FEATURES.md)
 
-With Android Studio (Narwhal 2025.1 or newer):
+## Run it yourself
 
-1. Open this folder in Android Studio and wait for Gradle sync.
-2. Put your Firebase `google-services.json` in `app/` (see [docs/SETUP.md](docs/SETUP.md)). Without it the app still runs on its bundled career data, but sign-in is unavailable.
-3. Run the `app` configuration on an emulator or phone with Android 8.0 or newer.
+**You need:** Android Studio (Narwhal 2025.1 or newer), JDK 17 (bundled), and a phone or emulator with Android 8.0+.
 
-Without Android Studio: every push to `main` builds a debug APK on GitHub Actions (download it from the run's **Artifacts**), which you can run in a browser on [Appetize.io](https://appetize.io). Details are in [docs/SETUP.md](docs/SETUP.md).
+```bash
+git clone https://github.com/Irkeke/26958_Career_path_explorer.git
+cd 26958_Career_path_explorer
+./gradlew assembleDebug        # build the APK
+./gradlew testDebugUnitTest    # run the unit tests
+./gradlew installDebug         # install on a connected phone or emulator
+```
 
-## Continuous integration
+Or open the folder in Android Studio and press **Run**.
 
-Every push to `main` runs three jobs in `.github/workflows/android.yml`:
+**Set up Firebase first** (full steps in [docs/SETUP.md](docs/SETUP.md)):
 
-1. **Unit tests and APK**
-2. **Firestore security rules tests** against the Firestore emulator
-3. **UI and Firebase integration tests** on an Android 14 emulator, next to the Firebase Auth and Firestore emulators, with screenshots of every step
+1. Create a Firebase project and add an Android app with package `com.careerpathexplorer`.
+2. Download `google-services.json` into `app/` (it is never committed).
+3. Enable **Email/Password** sign-in and create a **Cloud Firestore** database.
+4. Publish [`firestore.rules`](firestore.rules).
+5. For the AI assistant: enable **AI Logic** (Gemini Developer API) and register an **App Check** debug token.
 
-`.github/workflows/seed-firestore.yml` is run by hand to upload careers and quiz questions to Firestore.
+Without Firebase the app still opens and shows its bundled career data, but signing in needs Firebase.
 
-## Security in one paragraph
+No passwords or API keys are stored in this repository: Firebase config and tokens are kept in GitHub secrets, and the AI key stays on Google's servers.
 
-No API keys or credentials are in the source code. `google-services.json` and the Firebase service account are stored as GitHub secrets. The AI model is called through Firebase AI Logic, which keeps the Gemini key on Google's servers, and only accepts requests that pass App Check. Firestore security rules let each student read and write only their own data, validate every field, and make careers and questions read-only for the app.
+## Author
 
-## Project phases
-
-| Phase | Status |
-|---|---|
-| 1. Design analysis | Done (Figma file not accessible; built from the brief and the brand colours) |
-| 2. Project setup | Done |
-| 3. UI, navigation, auth, quiz, scoring, favourites, comparison | Done |
-| 4. Firebase: stored results, Firestore content, profile sync, validated rules, rules tests | Done |
-| 5. Core functionality: saved quiz progress, offline banner, ViewModel unit tests | Done |
-| 6. AI career assistant: Firebase AI Logic, App Check, grounding, consent, chat history | Done |
-| 7. Testing: UI flow tests, Firebase emulator integration tests, screenshots | Done |
-| 8. Final delivery: documentation, version 1.0.0 | Done |
+**Ineza Rwibasira Kenia**
+Student ID: 26958
+Mobile Programming, AUCA Innovation Center
