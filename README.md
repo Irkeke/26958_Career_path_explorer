@@ -2,7 +2,7 @@
 
 Android app (Kotlin, Jetpack Compose, MVVM, Hilt, Firebase) that helps students discover careers from an interests-and-strengths quiz.
 
-**Current state: Phase 4 (Firebase) delivered, pending CI.**
+**Current state: Phase 5 (core functionality) delivered, pending CI.**
 
 What works:
 
@@ -13,6 +13,8 @@ What works:
 - Careers and questions read from Cloud Firestore, with the bundled copy in `app/src/main/assets/seed` as the offline fallback
 - Career browser, 12-section career details, favourites synced to Firestore, side-by-side comparison
 - Security rules with field validation, tested against the Firestore emulator on every push
+- Unfinished quizzes are saved on the device per account: "Continue your quiz" on Home, "Continue" or "Start over" on the quiz intro
+- An offline banner on every screen; careers, the quiz and scoring keep working without internet
 
 Not yet: the AI assistant shows a "not connected" state until Phase 6.
 
@@ -65,7 +67,7 @@ Every push to `main` runs `.github/workflows/android.yml`, which has two jobs:
 
 1. **Open** the `CareerPathExplorer` folder in Android Studio and let Gradle sync finish.
 2. **Build**: *Build → Make Project*, or `./gradlew assembleDebug`.
-3. **Unit tests**: `./gradlew testDebugUnitTest`. Expected: palette, scoring, validation and seed-data tests all passing.
+3. **Unit tests**: `./gradlew testDebugUnitTest`. Covers scoring, ranking and percentages, seed data, Firestore mapping, input validation, quiz answer processing, favourite management, career search and comparison logic.
 4. **Run** on an emulator or phone. Profile → App diagnostics shows whether Firebase is connected.
 
 If anything fails, copy the full error from the *Build* window and send it back.
@@ -105,8 +107,8 @@ app/src/main/java/com/careerpathexplorer/
 | 1. Design analysis | Done (no Figma access; see spec) |
 | 2. Project setup | Done |
 | 3. UI, navigation, auth, quiz, scoring, favourites, comparison | Done |
-| 4. Firebase: stored results, Firestore content, profile sync, validated rules, rules tests | Delivered, pending CI |
-| 5. Core feature polish and edge cases | Next |
-| 6. AI assistant | Not started |
+| 4. Firebase: stored results, Firestore content, profile sync, validated rules, rules tests | Done |
+| 5. Core functionality: saved quiz progress, offline banner, ViewModel unit tests | Delivered, pending CI |
+| 6. AI career assistant | Next |
 | 7. Testing | Not started |
 | 8. Delivery | Not started |

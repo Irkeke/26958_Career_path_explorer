@@ -50,6 +50,7 @@ import com.careerpathexplorer.ui.theme.Spacing
 @Composable
 fun HomeScreen(
     onStartQuiz: () -> Unit,
+    onContinueQuiz: () -> Unit,
     onOpenResults: () -> Unit,
     onOpenCareer: (String) -> Unit,
     onBrowseCareers: () -> Unit,
@@ -68,11 +69,14 @@ fun HomeScreen(
             modifier = Modifier.padding(horizontal = Spacing.screenHorizontal, vertical = Spacing.xl),
             verticalArrangement = Arrangement.spacedBy(Spacing.xl),
         ) {
+            if (state.hasQuizInProgress) {
+                ContinueQuizCard(state.quizAnsweredSoFar, onContinueQuiz)
+            }
             if (!state.hasResults) {
-                QuizPromptCard(onStartQuiz)
+                if (!state.hasQuizInProgress) QuizPromptCard(onStartQuiz)
             } else {
                 ResultsSummaryCard(state, onOpenCareer, onOpenResults)
-                SecondaryButton("Retake the quiz", onClick = onStartQuiz)
+                if (!state.hasQuizInProgress) SecondaryButton("Retake the quiz", onClick = onStartQuiz)
             }
 
             Text("Explore", style = MaterialTheme.typography.titleMedium)
@@ -112,6 +116,24 @@ private fun QuizPromptCard(onStartQuiz: () -> Unit) {
             colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = MaterialTheme.colorScheme.primary),
             shape = PillShape,
         ) { Text("Take the quiz", style = MaterialTheme.typography.labelLarge) }
+    }
+}
+
+@Composable
+private fun ContinueQuizCard(answered: Int, onContinue: () -> Unit) {
+    Card(
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+    ) {
+        Column(Modifier.padding(Spacing.lg), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+            Text("You have a quiz in progress", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
+            Text(
+                "$answered questions answered so far. Pick up where you left off.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            PrimaryButton("Continue the quiz", onClick = onContinue)
+        }
     }
 }
 

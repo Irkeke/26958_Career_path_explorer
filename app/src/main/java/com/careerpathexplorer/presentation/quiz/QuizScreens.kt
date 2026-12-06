@@ -43,7 +43,8 @@ import com.careerpathexplorer.ui.components.SectionCard
 import com.careerpathexplorer.ui.theme.Spacing
 
 @Composable
-fun QuizIntroScreen(onStart: () -> Unit, onBack: () -> Unit) {
+fun QuizIntroScreen(onStart: () -> Unit, onBack: () -> Unit, viewModel: QuizIntroViewModel = hiltViewModel()) {
+    val answeredSoFar by viewModel.answeredSoFar.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         GradientHeader(
             title = "Interests and strengths quiz",
@@ -69,7 +70,12 @@ fun QuizIntroScreen(onStart: () -> Unit, onBack: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            PrimaryButton("Start the quiz", onClick = onStart)
+            if (answeredSoFar > 0) {
+                PrimaryButton("Continue ($answeredSoFar answered so far)", onClick = onStart)
+                SecondaryButton("Start over", onClick = { viewModel.startOver(onStart) })
+            } else {
+                PrimaryButton("Start the quiz", onClick = onStart)
+            }
         }
     }
 }
@@ -138,7 +144,7 @@ fun QuizScreen(onFinished: () -> Unit, onExit: () -> Unit, viewModel: QuizViewMo
         AlertDialog(
             onDismissRequest = { confirmExit = false },
             title = { Text("Leave the quiz?") },
-            text = { Text("Your answers so far will not be saved, and you'll start again next time.") },
+            text = { Text("Your answers are saved on this phone. You can continue later from Home.") },
             confirmButton = { TextButton(onClick = { confirmExit = false; onExit() }) { Text("Leave") } },
             dismissButton = { TextButton(onClick = { confirmExit = false }) { Text("Keep going") } },
         )

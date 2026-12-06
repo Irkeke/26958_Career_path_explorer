@@ -1,5 +1,9 @@
 package com.careerpathexplorer.di
 
+import com.careerpathexplorer.data.local.DataStoreQuizProgressStore
+import com.careerpathexplorer.data.local.QuizProgressStore
+import com.careerpathexplorer.data.remote.AndroidNetworkMonitor
+import com.careerpathexplorer.data.remote.NetworkMonitor
 import com.careerpathexplorer.data.repositories.AuthRepository
 import com.careerpathexplorer.data.repositories.CareerRepository
 import com.careerpathexplorer.data.repositories.FavouritesRepository
@@ -25,4 +29,6 @@ abstract class RepositoryModule {
     @Binds @Singleton abstract fun bindQuiz(impl: StoreQuizRepository): QuizRepository
     @Binds @Singleton abstract fun bindResults(impl: FirestoreResultsRepository): ResultsRepository
     @Binds @Singleton abstract fun bindFavourites(impl: FirestoreFavouritesRepository): FavouritesRepository
+    @Binds @Singleton abstract fun bindQuizProgress(impl: DataStoreQuizProgressStore): QuizProgressStore
+    @Binds @Singleton abstract fun bindNetworkMonitor(impl: AndroidNetworkMonitor): NetworkMonitor
 }

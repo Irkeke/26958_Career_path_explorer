@@ -1,12 +1,16 @@
 package com.careerpathexplorer.navigation
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -30,6 +34,7 @@ import com.careerpathexplorer.presentation.profile.ProfileScreen
 import com.careerpathexplorer.presentation.quiz.QuizIntroScreen
 import com.careerpathexplorer.presentation.quiz.QuizScreen
 import com.careerpathexplorer.presentation.setup.SetupCheckScreen
+import com.careerpathexplorer.ui.components.OfflineBanner
 
 /** Switch tabs without piling up copies, and restore each tab's scroll state. */
 private fun NavHostController.navigateToTab(route: String) = navigate(route) {
@@ -45,7 +50,11 @@ private fun NavHostController.navigateClearingStack(route: String) = navigate(ro
 }
 
 @Composable
-fun AppNavHost(navController: NavHostController = rememberNavController()) {
+fun AppNavHost(
+    navController: NavHostController = rememberNavController(),
+    appViewModel: AppViewModel = hiltViewModel(),
+) {
+    val isOnline by appViewModel.isOnline.collectAsStateWithLifecycle()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
     val showBottomBar = TopLevelTabs.any { it.route == currentRoute }
@@ -53,7 +62,14 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
     val goBack: () -> Unit = { navController.popBackStack() }
 
     Scaffold(
-        bottomBar = { if (showBottomBar) AppBottomBar(currentRoute) { navController.navigateToTab(it) } },
+        bottomBar = {
+            Column {
+                if (!isOnline) {
+                    OfflineBanner(if (showBottomBar) Modifier else Modifier.navigationBarsPadding())
+                }
+                if (showBottomBar) AppBottomBar(currentRoute) { navController.navigateToTab(it) }
+            }
+        },
         contentWindowInsets = WindowInsets(0),
     ) { padding ->
         NavHost(
@@ -88,6 +104,7 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
             composable(Routes.HOME) {
                 HomeScreen(
                     onStartQuiz = { navController.navigate(Routes.QUIZ_INTRO) },
+                    onContinueQuiz = { navController.navigate(Routes.QUIZ) },
                     onOpenResults = { navController.navigate(Routes.RESULTS) },
                     onOpenCareer = openCareer,
                     onBrowseCareers = { navController.navigateToTab(Routes.CAREERS) },
