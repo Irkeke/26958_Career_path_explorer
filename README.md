@@ -2,7 +2,7 @@
 
 Android app (Kotlin, Jetpack Compose, MVVM, Hilt, Firebase) that helps students discover careers from an interests-and-strengths quiz.
 
-**Current state: Phase 5 (core functionality) delivered, pending CI.**
+**Current state: Phase 6 (AI career assistant) delivered, pending CI.**
 
 What works:
 
@@ -16,7 +16,7 @@ What works:
 - Unfinished quizzes are saved on the device per account: "Continue your quiz" on Home, "Continue" or "Start over" on the quiz intro
 - An offline banner on every screen; careers, the quiz and scoring keep working without internet
 
-Not yet: the AI assistant shows a "not connected" state until Phase 6.
+- AI career assistant (Gemini through Firebase AI Logic), grounded in the app's career data, with quiz results shared only when the student switches it on; chat history saved to the account
 
 ## Firestore data model
 
@@ -25,7 +25,7 @@ Not yet: the AI assistant shows a "not connected" state until Phase 6.
 | `users/{uid}` | userId, fullName, email, createdAt, lastLoginAt | that user only |
 | `users/{uid}/favourites/{careerId}` | careerId, createdAt (doc id = career id, so no duplicates) | that user only |
 | `users/{uid}/quizResults/{autoId}` | answers, topMatches, strengths, counts, completedAt, algorithmVersion (append-only) | that user only |
-| `users/{uid}/chats/...` | reserved for Phase 6 | that user only |
+| `users/{uid}/chats/main/messages/{autoId}` | role (user/assistant), text, createdAtMillis, createdAt (no edits) | that user only |
 | `careers/{careerId}` | full career record | read: everyone; write: seed workflow only |
 | `quizQuestions/{questionId}` | question, options with dimension weights, order | read: everyone; write: seed workflow only |
 | `meta/content` | data versions and counts | read: everyone; write: seed workflow only |
@@ -50,7 +50,7 @@ Quiz results store the **answers**; the app recalculates the matches from them, 
 | Compose BOM | 2024.12.01 |
 | Hilt | 2.52 |
 | Navigation Compose | 2.8.5 |
-| Firebase BoM | 33.7.0 |
+| Firebase BoM | 35.2.0 |
 
 These are a known-compatible set. Android Studio may offer upgrades. Accept them only after the project builds once as-is.
 
@@ -86,6 +86,29 @@ If anything fails, copy the full error from the *Build* window and send it back.
    3. Actions → **Seed Firestore** → **Run workflow**.
 8. In the app, Profile → App diagnostics should show Firebase ✓ and "11 careers from Cloud Firestore".
 
+## AI assistant setup
+
+**How it stays secure:** the app contains no AI API key. Requests go to Firebase AI Logic, which keeps the Gemini key on Google's servers, and Firebase only accepts requests carrying a valid **App Check** token, which proves they come from this app. Firebase made App Check mandatory for AI Logic in November 2026.
+
+**How answers stay grounded:** every request includes the app's career records and rules telling the model to answer only from them, to say when information is missing, never to invent institutions or admission requirements, and to describe unverified routes as unverified (`domain/assistant/AssistantPrompt.kt`). Quiz results are included only when the student turns on "Use my quiz results".
+
+Steps:
+
+1. Firebase console → **AI Logic** → **Get started** → choose **Gemini Developer API** (free on the Spark plan) and confirm.
+2. Firebase console → **App Check** → **Apps** → open the menu (⋮) on the Android app → **Manage debug tokens** → **Add debug token** → **Generate token** → name it `CI debug builds` → **Save**. Copy the token.
+   - If Firebase asks you to register an attestation provider first, choose **Play Integrity** and enter the debug key's SHA-256 fingerprint below.
+3. GitHub → Settings → Secrets and variables → Actions → New repository secret: name `APP_CHECK_DEBUG_TOKEN`, value = the token.
+4. Push (or re-run **Android CI**), install the new APK, then Profile → App diagnostics: **App Check** should be ✓, and **Test the assistant** should reply "OK".
+
+The debug token is built into debug APKs only, so a shared debug APK can use your AI quota until you delete the token in the console. Release builds use Play Integrity instead (`app/src/release`).
+
+**Debug signing key** (`app/debug.keystore`, committed so every build is signed the same way and installs over the previous one):
+
+- SHA-1: `2E:A0:EB:23:62:75:D5:12:2D:40:85:C2:19:54:80:02:6A:80:EB:37`
+- SHA-256: `08:D5:09:D6:B6:26:7B:37:27:06:D6:47:36:C2:6E:09:33:ED:B2:65:E3:E1:FF:F6:A6:37:01:40:6C:55:23:D6`
+
+Models: `gemini-3.5-flash-lite`, then `gemini-3.8-flash` if the first is unavailable (`data/remote/AssistantService.kt`).
+
 ## Project layout
 
 ```
@@ -108,7 +131,7 @@ app/src/main/java/com/careerpathexplorer/
 | 2. Project setup | Done |
 | 3. UI, navigation, auth, quiz, scoring, favourites, comparison | Done |
 | 4. Firebase: stored results, Firestore content, profile sync, validated rules, rules tests | Done |
-| 5. Core functionality: saved quiz progress, offline banner, ViewModel unit tests | Delivered, pending CI |
-| 6. AI career assistant | Next |
-| 7. Testing | Not started |
+| 5. Core functionality: saved quiz progress, offline banner, ViewModel unit tests | Done |
+| 6. AI career assistant: Firebase AI Logic, App Check, grounding, consent, chat history | Delivered, pending CI |
+| 7. Testing | Next |
 | 8. Delivery | Not started |

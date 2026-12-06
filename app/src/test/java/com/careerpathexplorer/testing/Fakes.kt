@@ -1,12 +1,18 @@
 package com.careerpathexplorer.testing
 
+import com.careerpathexplorer.data.local.AssistantSettings
 import com.careerpathexplorer.data.local.QuizProgress
 import com.careerpathexplorer.data.local.QuizProgressStore
+import com.careerpathexplorer.data.remote.AssistantService
+import com.careerpathexplorer.data.remote.NetworkMonitor
 import com.careerpathexplorer.data.repositories.AuthRepository
 import com.careerpathexplorer.data.repositories.CareerRepository
+import com.careerpathexplorer.data.repositories.ChatRepository
 import com.careerpathexplorer.data.repositories.FavouritesRepository
 import com.careerpathexplorer.data.repositories.QuizRepository
 import com.careerpathexplorer.data.repositories.ResultsRepository
+import com.careerpathexplorer.domain.assistant.ChatMessage
+import com.careerpathexplorer.domain.assistant.ChatRole
 import com.careerpathexplorer.domain.models.AnswerOption
 import com.careerpathexplorer.domain.models.AppUser
 import com.careerpathexplorer.domain.models.Career
@@ -110,4 +116,35 @@ class FakeQuizProgressStore : QuizProgressStore {
     override suspend fun load(userKey: String): QuizProgress? = saved.value[userKey]
     override suspend fun save(userKey: String, progress: QuizProgress) { saved.value = saved.value + (userKey to progress) }
     override suspend fun clear(userKey: String) { saved.value = saved.value - userKey }
+}
+
+class FakeChatRepository : ChatRepository {
+    private var nextId = 0
+    val stored = MutableStateFlow<List<ChatMessage>>(emptyList())
+    override val messages: Flow<List<ChatMessage>> = stored
+    override fun add(role: ChatRole, text: String): Result<Unit> {
+        stored.value = stored.value + ChatMessage("m${nextId++}", role, text, nextId.toLong())
+        return Result.success(Unit)
+    }
+    override suspend fun clear(): Result<Unit> { stored.value = emptyList(); return Result.success(Unit) }
+}
+
+class FakeAssistantService : AssistantService {
+    var answer: Result<String> = Result.success("A nurse cares for patients.")
+    val calls = mutableListOf<Triple<List<ChatMessage>, String, String>>()
+    override suspend fun reply(history: List<ChatMessage>, question: String, systemInstruction: String): Result<String> {
+        calls += Triple(history, question, systemInstruction)
+        return answer
+    }
+}
+
+class FakeAssistantSettings(share: Boolean = false) : AssistantSettings {
+    val share = MutableStateFlow(share)
+    override val shareResultsWithAssistant: Flow<Boolean> = this.share
+    override suspend fun setShareResultsWithAssistant(allowed: Boolean) { share.value = allowed }
+}
+
+class FakeNetworkMonitor(online: Boolean = true) : NetworkMonitor {
+    val online = MutableStateFlow(online)
+    override val isOnline: Flow<Boolean> = this.online
 }

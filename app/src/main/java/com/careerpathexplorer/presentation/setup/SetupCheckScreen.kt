@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
@@ -24,6 +25,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -53,11 +55,11 @@ import com.careerpathexplorer.ui.theme.Success
 @Composable
 fun SetupCheckScreen(viewModel: SetupCheckViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    SetupCheckContent(state = state, onRunChecks = viewModel::runChecks)
+    SetupCheckContent(state = state, onRunChecks = viewModel::runChecks, onTestAssistant = viewModel::testAssistant)
 }
 
 @Composable
-fun SetupCheckContent(state: SetupCheckUiState, onRunChecks: () -> Unit) {
+fun SetupCheckContent(state: SetupCheckUiState, onRunChecks: () -> Unit, onTestAssistant: () -> Unit = {}) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -135,6 +137,25 @@ fun SetupCheckContent(state: SetupCheckUiState, onRunChecks: () -> Unit) {
                         label = "Quiz questions",
                         detail = state.questionsSummary ?: "Loading...",
                     )
+                    StatusRow(
+                        ok = state.appCheckOk == true,
+                        label = "App Check (${state.appCheckProvider})",
+                        detail = state.appCheckDetail,
+                    )
+                    if (state.debugToken != null) {
+                        SelectionContainer {
+                            Text(
+                                text = "Debug token in use" + (if (state.debugTokenBuiltIn) " (built in from CI)" else " (generated on this device)") + ":\n" + state.debugToken,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                    StatusRow(
+                        ok = state.aiOk == true,
+                        label = "AI assistant",
+                        detail = state.aiDetail,
+                    )
                     Text(
                         text = "Checks run: ${state.checksRun}",
                         style = MaterialTheme.typography.bodySmall,
@@ -151,6 +172,16 @@ fun SetupCheckContent(state: SetupCheckUiState, onRunChecks: () -> Unit) {
                     .height(Spacing.buttonHeight),
             ) {
                 Text("Run checks again", style = MaterialTheme.typography.labelLarge)
+            }
+            OutlinedButton(
+                onClick = onTestAssistant,
+                enabled = !state.aiTesting,
+                shape = PillShape,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(Spacing.buttonHeight),
+            ) {
+                Text(if (state.aiTesting) "Testing..." else "Test the assistant", style = MaterialTheme.typography.labelLarge)
             }
 
             SectionTitle("Brand palette")

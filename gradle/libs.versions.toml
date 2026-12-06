@@ -9,10 +9,10 @@ composeBom = "2024.12.01"
 navigationCompose = "2.8.5"
 hilt = "2.52"
 hiltNavigationCompose = "1.2.0"
-firebaseBom = "33.7.0"
+firebaseBom = "35.2.0"
 googleServices = "4.4.2"
-coroutines = "1.9.0"
-serialization = "1.7.3"
+coroutines = "1.10.2"
+serialization = "1.8.1"
 datastore = "1.1.1"
 junit = "4.13.2"
 androidxJunit = "1.2.1"
@@ -45,6 +45,10 @@ androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navig
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
 firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
 firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore" }
+firebase-ai = { group = "com.google.firebase", name = "firebase-ai" }
+firebase-appcheck = { group = "com.google.firebase", name = "firebase-appcheck" }
+firebase-appcheck-debug = { group = "com.google.firebase", name = "firebase-appcheck-debug" }
+firebase-appcheck-playintegrity = { group = "com.google.firebase", name = "firebase-appcheck-playintegrity" }
 
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
 kotlinx-coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "coroutines" }

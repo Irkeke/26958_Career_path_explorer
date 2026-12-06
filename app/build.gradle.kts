@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -16,6 +18,18 @@ if (file("google-services.json").exists()) {
     logger.warn("CareerPathExplorer: app/google-services.json not found. Firebase features are disabled until you add it.")
 }
 
+// App Check debug token for debug builds (see README, "AI assistant setup").
+// Comes from the APP_CHECK_DEBUG_TOKEN environment variable (a GitHub secret in CI)
+// or appCheckDebugToken=... in local.properties. Only UUID characters are kept.
+val appCheckDebugToken: String = run {
+    val local = Properties().apply {
+        val f = rootProject.file("local.properties")
+        if (f.exists()) f.inputStream().use { load(it) }
+    }
+    (System.getenv("APP_CHECK_DEBUG_TOKEN") ?: local.getProperty("appCheckDebugToken") ?: "")
+        .filter { it.isLetterOrDigit() || it == '-' }
+}
+
 android {
     namespace = "com.careerpathexplorer"
     compileSdk = 35
@@ -24,15 +38,31 @@ android {
         applicationId = "com.careerpathexplorer"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "0.5.0"
+        versionCode = 6
+        versionName = "0.6.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
     }
 
+    signingConfigs {
+        // A fixed debug key committed to the repo, so every CI build is signed the same way:
+        // a new APK installs over the old one, and the SHA-256 for Firebase never changes.
+        // Debug keys are not secret (password "android" is the Android default).
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
+        debug {
+            buildConfigField("String", "APP_CHECK_DEBUG_TOKEN", "\"$appCheckDebugToken\"")
+        }
         release {
+            buildConfigField("String", "APP_CHECK_DEBUG_TOKEN", "\"\"")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -92,6 +122,11 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
+    implementation(libs.firebase.ai)
+    implementation(libs.firebase.appcheck)
+    // App Check provider: debug token for debug builds, Play Integrity for release builds.
+    debugImplementation(libs.firebase.appcheck.debug)
+    releaseImplementation(libs.firebase.appcheck.playintegrity)
 
     // Coroutines + serialization (bundled seed data is JSON)
     implementation(libs.kotlinx.coroutines.android)

@@ -11,6 +11,9 @@ jobs:
     name: Unit tests and APK
     runs-on: ubuntu-latest   # GitHub's Ubuntu runners ship with the Android SDK
     timeout-minutes: 30
+    env:
+      # Optional: built into debug APKs so the AI assistant passes App Check (see README).
+      APP_CHECK_DEBUG_TOKEN: ${{ secrets.APP_CHECK_DEBUG_TOKEN }}
 
     steps:
       - name: Check out code

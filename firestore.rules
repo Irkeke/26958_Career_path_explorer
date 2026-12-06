@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Career Path Explorer security rules (Phase 4).
+// Career Path Explorer security rules (Phase 6).
 // Publish: Firebase console > Firestore Database > Rules > paste > Publish.
 // Tested by firestore-tests/rules.test.mjs against the Firestore emulator in CI.
 service cloud.firestore {
@@ -59,9 +59,16 @@ service cloud.firestore {
         allow update, delete: if false;
       }
 
-      // ---------- chat history (Phase 6 adds field validation) ----------
-      match /chats/{chatId}/{rest=**} {
-        allow read, write: if isOwner(uid);
+      // ---------- AI assistant chat history ----------
+      match /chats/{chatId}/messages/{messageId} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && incoming().keys().hasOnly(['role', 'text', 'createdAtMillis', 'createdAt'])
+          && incoming().role in ['user', 'assistant']
+          && incoming().text is string && incoming().text.size() > 0 && incoming().text.size() <= 4000
+          && incoming().createdAtMillis is int
+          && incoming().createdAt == request.time;
+        allow update: if false;
       }
     }
 

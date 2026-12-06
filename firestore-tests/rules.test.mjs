@@ -158,6 +158,43 @@ describe('quiz results', () => {
   });
 });
 
+describe('assistant chat history', () => {
+  const message = (extra = {}) => ({
+    role: 'user',
+    text: 'What does a nurse do?',
+    createdAtMillis: 1700000000000,
+    createdAt: serverTimestamp(),
+    ...extra,
+  });
+  const path = 'users/alice/chats/main/messages/m1';
+
+  test('a student can save, read and delete their own messages', async () => {
+    await assertSucceeds(setDoc(doc(alice(), path), message()));
+    await assertSucceeds(setDoc(doc(alice(), 'users/alice/chats/main/messages/m2'), message({ role: 'assistant', text: 'Nurses care for patients.' })));
+    await assertSucceeds(getDoc(doc(alice(), path)));
+    await assertSucceeds(deleteDoc(doc(alice(), path)));
+  });
+
+  test('messages cannot be edited after saving', async () => {
+    await assertSucceeds(setDoc(doc(alice(), path), message()));
+    await assertFails(updateDoc(doc(alice(), path), { text: 'changed' }));
+  });
+
+  test('invalid messages are rejected', async () => {
+    await assertFails(setDoc(doc(alice(), path), message({ role: 'system' })));
+    await assertFails(setDoc(doc(alice(), path), message({ text: '' })));
+    await assertFails(setDoc(doc(alice(), path), message({ text: 'x'.repeat(4001) })));
+    await assertFails(setDoc(doc(alice(), path), message({ extra: true })));
+  });
+
+  test('another student cannot read or write my chat', async () => {
+    await seed(path, { role: 'user', text: 'hi', createdAtMillis: 1, createdAt: new Date() });
+    await assertFails(getDoc(doc(bob(), path)));
+    await assertFails(setDoc(doc(bob(), 'users/alice/chats/main/messages/m9'), message()));
+    await assertFails(getDocs(collection(guest(), 'users/alice/chats/main/messages')));
+  });
+});
+
 describe('shared career data', () => {
   test('anyone can read careers and questions', async () => {
     await seed('careers/nurse', { title: 'Registered Nurse' });
