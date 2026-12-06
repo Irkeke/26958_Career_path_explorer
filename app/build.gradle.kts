@@ -43,6 +43,10 @@ android {
 
         // Runs instrumented tests inside HiltTestApplication so tests can swap in fake repositories.
         testInstrumentationRunner = "com.careerpathexplorer.HiltTestRunner"
+        // Firebase emulator integration tests run only when CI passes -PfirebaseEmulators=true.
+        // Set here (not as a command-line runner argument) so it works with Gradle's configuration cache.
+        testInstrumentationRunnerArguments["firebaseEmulators"] =
+            providers.gradleProperty("firebaseEmulators").getOrElse("false")
         vectorDrawables { useSupportLibrary = true }
     }
 

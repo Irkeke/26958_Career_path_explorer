@@ -165,9 +165,10 @@ jobs:
           api-level: 34
           arch: x86_64
           target: google_apis
+          profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.firebaseEmulators=true -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true --stacktrace; status=$?; mkdir -p device-screenshots; adb pull /sdcard/Android/data/com.careerpathexplorer/files/screenshots device-screenshots/ || true; exit $status
+          script: ./gradlew connectedDebugAndroidTest -PfirebaseEmulators=true -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true --stacktrace; status=$?; mkdir -p device-screenshots; adb pull /sdcard/Android/data/com.careerpathexplorer/files/screenshots device-screenshots/ >/dev/null 2>&1 || true; exit $status
 
       - name: Upload test report
         if: always()

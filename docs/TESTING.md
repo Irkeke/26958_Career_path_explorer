@@ -56,7 +56,7 @@ The app's real repositories against the Auth and Firestore emulators with the re
 | `chatHistoryIsSavedInOrderAndCanBeCleared` | Assistant chat history |
 | `aStudentCannotReadAnotherStudentsData` | Privacy, enforced from the app's side |
 
-These tests are skipped unless the `firebaseEmulators=true` argument is passed, which CI does.
+These tests are skipped unless the `-PfirebaseEmulators=true` Gradle property is passed, which CI does.
 
 ## What is not automated, and why
 
