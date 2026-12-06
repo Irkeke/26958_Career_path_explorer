@@ -14,7 +14,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ActivityScenario
-import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.careerpathexplorer.MainActivity
 import com.careerpathexplorer.fakes.FakeAssistantService
@@ -72,6 +71,16 @@ class AppFlowTest {
         runCatching { performScrollTo() }
         compose.waitForIdle()
         performClick()
+    }
+
+    /**
+     * Same as the system Back gesture, sent straight to the app. Espresso.pressBack() first waits
+     * for the window to have focus, which a slow CI emulator sometimes does not give in time.
+     */
+    private fun goBack() {
+        compose.waitForIdle()
+        scenario!!.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        compose.waitForIdle()
     }
 
     /** CI emulators are slow, so waits are generous. A timeout names the step and saves a screenshot. */
@@ -162,8 +171,9 @@ class AppFlowTest {
         // The heart's state is the reliable signal; the confirmation snackbar only shows for a few seconds.
         waitForDescription("Remove from favourites")
 
-        Espresso.pressBack() // details -> results
-        Espresso.pressBack() // results -> home
+        goBack() // details -> results
+        waitForText("Your best match")
+        goBack() // results -> home
         waitForText("Your top matches")
         Screenshots.capture(compose, "09_home_with_results")
 
