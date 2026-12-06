@@ -44,11 +44,11 @@ Quiz results store the **answers**; the app recalculates the matches from them, 
 | Component | Version |
 |---|---|
 | Android Gradle Plugin | 8.7.3 |
-| Gradle wrapper | 8.9 |
-| Kotlin / Compose compiler | 2.0.21 |
-| KSP | 2.0.21-1.0.28 |
+| Gradle wrapper | 8.14.3 |
+| Kotlin / Compose compiler | 2.4.20 |
+| KSP | 2.3.12 |
 | Compose BOM | 2024.12.01 |
-| Hilt | 2.52 |
+| Hilt | 2.60.1 |
 | Navigation Compose | 2.8.5 |
 | Firebase BoM | 35.2.0 |
 
