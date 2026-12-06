@@ -1,11 +1,12 @@
 package com.careerpathexplorer.ui
 
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -60,11 +61,25 @@ class AppFlowTest {
         scenario = ActivityScenario.launch(MainActivity::class.java)
     }
 
-    private fun waitForText(text: String, substring: Boolean = false, timeoutMs: Long = 15_000) {
-        compose.waitUntil(timeoutMs) {
-            compose.onAllNodesWithText(text, substring = substring).fetchSemanticsNodes().isNotEmpty()
+    /** CI emulators are slow, so waits are generous. A timeout names the step and saves a screenshot. */
+    private fun waitUntilFound(description: String, timeoutMs: Long = 30_000, found: () -> Boolean) {
+        try {
+            compose.waitUntil(timeoutMs) { found() }
+        } catch (e: ComposeTimeoutException) {
+            Screenshots.capture(compose, "FAILED_" + description.replace(Regex("[^A-Za-z0-9]+"), "_").take(60))
+            throw AssertionError("Timed out after ${timeoutMs / 1000}s waiting for: $description", e)
         }
     }
+
+    private fun waitForText(text: String, substring: Boolean = false, timeoutMs: Long = 30_000) =
+        waitUntilFound("text '$text'", timeoutMs) {
+            compose.onAllNodesWithText(text, substring = substring).fetchSemanticsNodes().isNotEmpty()
+        }
+
+    private fun waitForDescription(description: String, timeoutMs: Long = 30_000) =
+        waitUntilFound("icon '$description'", timeoutMs) {
+            compose.onAllNodesWithContentDescription(description).fetchSemanticsNodes().isNotEmpty()
+        }
 
     // ------------------------------------------------------------------ authentication
 
@@ -129,8 +144,10 @@ class AppFlowTest {
         Screenshots.capture(compose, "08_career_details")
 
         compose.waitForIdle() // let the screen transition finish so only this screen's heart exists
-        compose.onNodeWithContentDescription("Save to favourites").performClick()
-        waitForText("Saved to favourites")
+        waitForDescription("Save to favourites")
+        compose.onAllNodesWithContentDescription("Save to favourites")[0].performClick()
+        // The heart's state is the reliable signal; the confirmation snackbar only shows for a few seconds.
+        waitForDescription("Remove from favourites")
 
         Espresso.pressBack() // details -> results
         Espresso.pressBack() // results -> home
