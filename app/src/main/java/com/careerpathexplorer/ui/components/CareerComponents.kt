@@ -38,6 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -223,6 +224,7 @@ fun AnswerOptionCard(text: String, selected: Boolean, onClick: () -> Unit) {
         border = BorderStroke(if (selected) 2.dp else 1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline),
         modifier = Modifier
             .fillMaxWidth()
+            .testTag(TestTags.ANSWER_OPTION)
             .selectable(selected = selected, onClick = onClick, role = Role.RadioButton),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(Spacing.lg)) {

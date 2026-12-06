@@ -13,7 +13,10 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
+import com.careerpathexplorer.ui.components.TestTags
 
 data class TopLevelTab(val route: String, val label: String, val icon: ImageVector)
 
@@ -34,6 +37,7 @@ fun AppBottomBar(currentRoute: String?, onSelect: (String) -> Unit) {
                 onClick = { onSelect(tab.route) },
                 icon = { Icon(tab.icon, contentDescription = null) },
                 label = { Text(tab.label) },
+                modifier = Modifier.testTag(TestTags.tab(tab.route)),
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = MaterialTheme.colorScheme.primary,
                     selectedTextColor = MaterialTheme.colorScheme.primary,

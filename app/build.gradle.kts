@@ -38,10 +38,11 @@ android {
         applicationId = "com.careerpathexplorer"
         minSdk = 26
         targetSdk = 35
-        versionCode = 6
-        versionName = "0.6.0"
+        versionCode = 7
+        versionName = "0.7.0"
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Runs instrumented tests inside HiltTestApplication so tests can swap in fake repositories.
+        testInstrumentationRunner = "com.careerpathexplorer.HiltTestRunner"
         vectorDrawables { useSupportLibrary = true }
     }
 
@@ -143,6 +144,8 @@ dependencies {
 
     // Instrumented / UI tests
     androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.rules)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

@@ -2,7 +2,7 @@
 
 Android app (Kotlin, Jetpack Compose, MVVM, Hilt, Firebase) that helps students discover careers from an interests-and-strengths quiz.
 
-**Current state: Phase 6 (AI career assistant) delivered, pending CI.**
+**Current state: Phase 7 (testing) delivered, pending CI. See [docs/TESTING.md](docs/TESTING.md).**
 
 What works:
 
@@ -132,6 +132,6 @@ app/src/main/java/com/careerpathexplorer/
 | 3. UI, navigation, auth, quiz, scoring, favourites, comparison | Done |
 | 4. Firebase: stored results, Firestore content, profile sync, validated rules, rules tests | Done |
 | 5. Core functionality: saved quiz progress, offline banner, ViewModel unit tests | Done |
-| 6. AI career assistant: Firebase AI Logic, App Check, grounding, consent, chat history | Delivered, pending CI |
-| 7. Testing | Next |
-| 8. Delivery | Not started |
+| 6. AI career assistant: Firebase AI Logic, App Check, grounding, consent, chat history | Done |
+| 7. Testing: UI flow tests, Firebase emulator integration tests, screenshots | Delivered, pending CI |
+| 8. Delivery | Next |
